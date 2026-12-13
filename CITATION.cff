@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the preprint when using this work."
 title: "Two-Error Stability for Abelian Code Tensors, Multipartite SLOCC Strong Converses and Rate Separations, and a Sharp Walsh–Hadamard Rank Phase Transition"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-13"
 authors:
   - family-names: "Wu"
@@ -13,9 +13,11 @@ authors:
 abstract: >-
   We bound the loss of Gaussian cut value of finite abelian subgroup and coset tensors
   under simultaneous norm and divisibility errors and prove a sharp fidelity converse.
-  For transposed matching sums with nonzero complex weight, the two approximate rates
-  agree at fixed alphabet size 2^L for L at least two and exceed the exact rate for
-  large alphabets. Exact independent catalysts preserve all three rates. We give
+  For transposed matching sums with fixed nonzero complex weight λ, the vanishing-error
+  and subexponential-overlap rates agree at each alphabet size q = 2^L with integer L ≥ 2.
+  Along q = 2^L with integer L tending to infinity, after taking the copy limits,
+  the exact and approximate rates tend to 1/√2 and (1+|λ|²)/(√2+|λ|²), respectively.
+  Exact independent catalysts preserve all three rates. We give
   bidirectional full-rank separations for every number of parties at least four and
   determine the sharp CAT(0) antipodal ratio for even cycles. A separate determinant
   argument gives the Walsh–Hadamard rank transition at half the binary logarithm

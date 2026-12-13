@@ -69,9 +69,10 @@ agree on every cut rank and one-party marginal.
 
 For a transposed pair of superpositions of matchings with fixed
 complex weight $\lambda\ne0$, the exact rate tends to $1/\sqrt2$
-as the alphabet grows. The vanishing-error and subexponential-overlap
-rates agree at each alphabet size $2^L$, $L\ge2$, and tend to
-$(1+|\lambda|^2)/(\sqrt2+|\lambda|^2)$. Exact independent catalysts
+along $q=2^L$ with integer $L\to\infty$, after taking the copy limits.
+The vanishing-error and subexponential-overlap rates agree at each
+integer $L\ge2$ and tend to $(1+|\lambda|^2)/(\sqrt2+|\lambda|^2)$
+in the same limit. Exact independent catalysts
 preserve all three rates. We obtain full-rank separations in both
 directions for every number of parties at least four, and determine
 the sharp antipodal comparison governing conversion on even cycles.
@@ -131,8 +132,9 @@ Section~\ref{sec:split} splits a register to preserve full cut ranks in
 every order. Section~\ref{sec:circle} instead changes the geometry,
 replacing the diagonals of the square by the antipodes of an even
 cycle. After a comparison with earlier work in Section~\ref{sec:related},
-Section~\ref{sec:walsh} treats the effect of scale on divisibility
-for matrices.
+Section~\ref{sec:walsh} locates the Walsh--Hadamard rank transition
+for matrices of order $N$ at modulus exponent $(\log N)/2$ with
+fixed linear slack.
 
 \subsection{Spectral inputs and conventions}\label{sec:inputs}
 
@@ -195,7 +197,18 @@ This comparison ranges over the entire finite-party spectrum.
 By \cite[\S3.2]{atg}, moving a leg of dimension $d$ a distance $l$
 changes a nonzero tensor's value by at most $l\log d$, using a wire
 in either direction. In particular points at zero distance can be
-identified. A tree joining $S$ supplies a common bit by equating
+identified.
+
+For a finite-party point $\varphi$, set $H=\log_2\varphi$. Extend
+tensors on a subset $I$ by trivial factors and let $G_I$ be the
+resulting evaluation. If $e=H(D_I(2))>0$, then $G_I^{1/e}$ is a
+spectral point on $I$. If $e=0$, all nonzero tensors there have value
+zero under $H$. These compatible prices descend to the metric quotient,
+giving a spectral space to which the extension theorem applies.
+See \cite[\S2.2, ``Normalization on subsets'']{euclid} and
+\cite[\S3.2]{atg}.
+
+A tree joining $S$ supplies a common bit by equating
 all incident labels at each vertex, so its length bounds $\delta_H(S)$.
 For tensors in the same output spaces,
 \begin{equation}\label{eq:sum}
@@ -418,9 +431,10 @@ All other connections run from prescribed check digits to free code
 digits, using the inverse permutations. Thus every free digit meets
 a prescribed one with the \emph{same} reversal for all orders.
 An unrestricted permutation of a whole symbol could mix the two
-ranges. Even the identity wiring fails for the graph
-$\{(z\bmod 2,z):z\in\Z/4\Z\}$ read parity first, since the high bit
-of the second coordinate is free at both ends.
+ranges. Consider the parity-first example following
+\cite[Lemma~A.4]{atg}, the graph $\{(z\bmod 2,z):z\in\Z/4\Z\}$ in
+$\Z/2\Z\times\Z/4\Z$. Even the identity wiring fails here since the
+high bit of the second coordinate is free at both ends.
 
 \subsection{The lattice and its boundary}\label{sec:box}
 
@@ -1164,7 +1178,9 @@ invariance of this polytope finishes the proof.
 
 \section{Exact and approximate rates for a transposition}\label{sec:rates}
 
-We work over $\C$. For a fixed source $S$ and target $T$ on the same
+Throughout Sections~\ref{sec:rates}--\ref{sec:circle} we take
+$L\in\mathbb Z_{>0}$ and $q=2^L$. We work over $\C$.
+For a fixed source $S$ and target $T$ on the same
 parties, take sequences $m,n\to\infty$ and nonzero $W\le S^{\otimes m}$
 in the format of $T^{\otimes n}$. Define three rates as the suprema
 of limits of $n/m$ under the respective conditions
@@ -1187,7 +1203,7 @@ for an arbitrary nonzero finite tensor $K$ on the parties. Its format
 and entries may depend on $m,n$. The product on the left requires
 independence from the actual output.
 
-For the pair \eqref{eq:XY}, let $q=2^L$, $s=\sqrt2$ and define
+For the pair \eqref{eq:XY}, let $s=\sqrt2$ and define
 \[
  p=\frac{1-q^{-2}}{N},\qquad
  h_0=\lfloor\sqrt L\rfloor,\quad b=2^{h_0},\quad d_0=q/b,\qquad
@@ -1203,8 +1219,9 @@ requires no swap operation. The two contributions of
 \texttt{xingzhicn} on November 25, 2026 are central here. The first
 \cite{xpair} introduced the weight-two pair, its invariants and the
 half-alphabet bound $U_L$. The follow-up \cite{xnote} proved the
-matching exact limit $1/\sqrt2$ by CAT(0) comparison, Ptolemy's
-inequality and spectral duality. Its exact argument extends to
+matching exact limit $1/\sqrt2$, including the lower bound
+in~\eqref{eq:exactupper} at weight two. Its argument uses CAT(0)
+comparison, Ptolemy's inequality and spectral duality and extends to
 nonzero weights. We will need the costs of individual letters and a
 way to make a block of small overlap accurate.
 
@@ -1246,7 +1263,11 @@ line, with a cost controlled by the number of product maps in the
 polynomial. Related low-degree approximations to a projector and to
 the Boolean NOR function occur in the channel converses of Beigi and
 Tomamichel \cite[Lemma~3]{beigi} and Kondra et al.\
-\cite[Supplement, Lemma~S3]{kondra}.
+\cite[Supplement, Lemma~S3]{kondra}. After the substitution $k\mapsto n-k$,
+Sherstov's theorem \cite[Theorem~4.5]{sherstov} gives a polynomial
+of degree at most $d$ with value one at zero and magnitude at most
+$\exp(-cd^2/n)$ at $1,\ldots,n$ for an absolute $c>0$. The degree
+in \eqref{eq:cheb} is sufficient here. We make no claim of optimality.
 
 \begin{lemma}[Spectral costs and accuracy]\label{lem:cost}
 Suppose $D_{[k]}(2)\le S^{\otimes a}$ for some $a\ge1$, and $T$ has
@@ -1719,7 +1740,8 @@ mixed one-party marginals. For any $\lambda\in\C^\times$ and
 $L>2(k-4)h+1$, the rates agree in both directions,
 $R_{\van}=R_{\subexp}=R_a$, and all three rates are invariant under
 \eqref{eq:cat}. The fixed-format exponential converse above $R_a$
-holds. For fixed $k,\lambda$, the limits \eqref{eq:rates} hold with
+holds. For fixed $k$ and fixed $\lambda\ne0$, the limits
+\eqref{eq:rates} hold with
 $h=\lfloor\sqrt L\rfloor$ or with any constant integer
 $h\ge(1+t)/(s-1)$.
 
@@ -2206,10 +2228,11 @@ gives the two-error parameters, sharp correlation penalty and
 simultaneous averaging \cite[Theorems~8.1, 8.3 and Corollary~8.4]{atg}.
 Theorems~\ref{thm:stability} and \ref{thm:fidelity} extend these
 conclusions to arbitrary subgroup targets, with cosets following
-by translation. The new constraint on the network is that the
-same integer wiring must decode in all projection orders and control
-errors away from the support. Reversing the cyclic digits and using
-\eqref{eq:moment} meet both requirements. The character projection
+by translation. For general codes the free part of a single cyclic
+symbol can change size with the projection order. We pair it with the
+complementary part of the reverse-order annihilator symbol by a fixed
+digit reversal. The edge second moment controls perturbations without
+choosing a contraction order. The character projection
 \eqref{eq:twirl} also has the usual coset-state stabilizer
 interpretation \cite{normalizer}.
 
@@ -2274,7 +2297,8 @@ attainment results across cuts. His full-rank determinant estimate
 already has the factor $(1+\epsilon)^n$. Section~\ref{sec:walsh}
 accounts for the error spent on the kernel to keep the same loss per
 surviving dimension at deficient rank. The scale $\sqrt N$ of the
-Walsh matrix then gives the shift $(\log N)/2$. Its pure congruence
+Walsh matrix then gives the transition at $(\log N)/2$ with fixed
+linear slack. Its pure congruence
 endpoint follows from the classical Sylvester Smith factors
 \cite{wallis,seberry,hacioglu}. Rigidity under arbitrary sparse
 changes \cite{lokam,alman} imposes a different constraint.
@@ -2287,7 +2311,7 @@ Here $q$ denotes the exponent of the modulus. For $k\ge1$ set
 $N=2^k$ and let $H_N(x,y)=(-1)^{x\cdot y}$ for $x,y\in\F_2^k$.
 Ranks are in characteristic zero. Write $[t]_+=\max\{t,0\}$.
 
-\begin{theorem}[Sharp fixed-slack transition]\label{thm:walsh}
+\begin{theorem}[Sharp transition with fixed linear slack]\label{thm:walsh}
 Let $q\ge1$ and $b\ge0$ be integers. Suppose
 \[
  H_N=Z+G+E,\qquad Z\in2^{-b}\Z^{N\times N},\qquad
@@ -2449,14 +2473,25 @@ signed contractions and their second moments, the seven MDS cuts for
 $q=3,5,7,9$, matching sums, projections, Euclidean quadrilaterals,
 the $L=18$ comparison and Walsh examples for $k=2,4,6$.
 
-The second checks 840 real four-party cuts, Gaussian-integer Grams,
-972 split cuts with one-bit pieces at orders four through eight,
-60 word-pair examples, two-copy truncations, 97,408 projection
-cells, three filters, 8,962 Euclidean and tree quadruples and extremal
-polygons for $2\le r\le24$. It certifies Tables~\ref{tab:four}
-and \ref{tab:split}, including failure of each test at earlier
-admissible $L$. The general decoding, polytope, filter cost, geometry
-and rate arguments are analytic or use cited theorems.
+The second program performs 840 real four-party cut checks (826 distinct
+parameter, tensor and cut combinations). It checks Gaussian-integer
+Grams, 972 split cuts with one-bit pieces for $4\le k\le8$,
+60 word-pair examples and two-copy truncations. It counts
+97,408 basis assignments in 86,852 projection outcomes, summed over
+the tested instances. It also checks 8,962 Euclidean and tree quadruples
+and extremal polygons for $2\le r\le24$, and certifies
+Tables~\ref{tab:four} and \ref{tab:split}, including failure of each
+test at earlier admissible $L$.
+
+The program verifies the ceiling in \eqref{eq:cheb} for
+$(n,b',D)=(40,1,20)$, $(80,2,37)$, $(120,4,58)$ and $(400,1,84)$.
+It checks normalization and scalar suppression for all four and for
+the selected degrees $D=20,42,73$ at the first three pairs $(n,b')$,
+respectively. For $d'=D+b'\le n/2$, i.e.\ $(n,d')=(80,39)$ and
+$(400,85)$, it checks the truncated product-map bound \eqref{eq:count}
+by integer cross-multiplication for
+$B\in\{1,4,16^8\}$. The general decoding, polytope, filter cost,
+geometry and rate arguments are analytic or use cited theorems.
 
 \paragraph{Interval certification.}
 With $S=2^{104}$ bracket $\sqrt2$ using $\lfloor S\sqrt2\rfloor$
@@ -2479,8 +2514,8 @@ All endpoint arithmetic is rational.
 
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\clearpage
 \begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
 \raggedright
 
 \bibitem{akp}
@@ -2622,6 +2657,11 @@ J.~Seberry and M.~Mitrouli,
 \href{https://doi.org/10.1007/s12095-010-0036-9}{Some remarks on Hadamard matrices},
 \emph{Cryptogr. Commun.} \textbf{2} (2010), no.~2, 293--306.
 \href{https://documents.uow.edu.au/~jennie/WEBPDF/2010_06.pdf}{Author manuscript}.
+
+\bibitem{sherstov}
+A.~A. Sherstov,
+\href{https://doi.org/10.1137/19M1278831}{Algorithmic polynomials},
+\emph{SIAM J. Comput.} \textbf{49} (2020), no.~6, 1173--1231.
 
 \bibitem{crossing}
 \href{https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/blob/main/papers/02-crossing-network-rigidity/crossing_network_and_code_rigidity.tex}{\emph{Two-error and $\ell_2$-correlation rigidity for crossing tensor

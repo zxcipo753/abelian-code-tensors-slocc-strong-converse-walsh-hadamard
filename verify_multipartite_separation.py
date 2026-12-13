@@ -201,6 +201,7 @@ def gaussian_gram(q, den, re, im):
 
 def test_four():
     count = 0
+    distinct = set()
     for q in (2, 3, 4, 5, 6, 8):
         a, b, c = [matching(q, e) for e in cycle(2)]
         for u, v in [(1, 0), (1, 1), (1, -1), (1, -q), (q, -1),
@@ -208,7 +209,7 @@ def test_four():
             x, y = mix(a, b, u, v), mix(c, b, u, v)
             check(transpose(x) == y, "involution")
             spec = eigenlists(q, u, v)
-            for t, order in [(x, [0, 1, 2]), (y, [1, 0, 2])]:
+            for name, t, order in [("X", x, [0, 1, 2]), ("Y", y, [1, 0, 2])]:
                 check(uniform(t, [q]*4), "real Gram")
                 check(norm(t) == q*q*(u*u+v*v)+2*q*u*v, "norm")
                 for side in cuts(4):
@@ -220,9 +221,12 @@ def test_four():
                         check(sum(spec[idx]) == norm(t), "trace")
                     check(rank(t, [q]*4, side) == want, "rank")
                     count += 1
+                    distinct.add((q, u, v, name, side))
         for coeff in [(1, 0, 1), (2, -1, 3), (3, 2, -5)]:
             gaussian_gram(q, *coeff)
-    return count
+    # At q=2 the pairs (q,-1) and (2,-1) give the same two tensors.
+    check((count, len(distinct)) == (840, 826), "four-party cut coverage")
+    return dict(four_cut_checks=count, distinct_four_cut_checks=len(distinct))
 
 
 def test_split():
@@ -352,6 +356,9 @@ def boxes(q, bins, r, u, v):
         zeros += int(z == 0)
     check(len(visited) == q**(2*r) and sum(totals.values()) == norm(y), "resolution")
     check(blocks["C"] == blocks["B"] == bins**r-bins**components, "branch counts")
+    # Each exclusive box replaces d**(2*r) singleton outcomes by one.
+    exclusive = 2*(bins**r-bins**components)
+    check(len(outcomes) == q**(2*r)-exclusive*(d**(2*r)-1), "projection count")
     check(zeros > 0, "zero branches")
     p, h = F(totals["C"], norm(y)), F(totals["B"], norm(y))
     check(p == F((bins**r-bins**components)*d**r*u*u, norm(y)) and
@@ -370,17 +377,18 @@ def boxes(q, bins, r, u, v):
             row = binrow(n, prob)
             check(all(sum(w for t, w in dist.items() if t[idx] == j) == row[j]
                       for j in range(n+1)), "typical marginals")
-    return len(visited)
+    return dict(basis_assignments=len(visited), projection_outcomes=len(outcomes))
 
 
 def bucket_suite():
-    cells = 0
+    counts = Counter()
     for q, b in [(4, 2), (6, 2), (6, 3), (8, 4)]:
         for u, v in [(1, 2), (1, 1), (1, -1), (2, 1)]:
-            cells += boxes(q, b, 2, u, v)
+            counts.update(boxes(q, b, 2, u, v))
     for r in (3, 4):
-        cells += boxes(4, 2, r, 1, 2)
-    return cells
+        counts.update(boxes(4, 2, r, 1, 2))
+    check(counts == dict(basis_assignments=97408, projection_outcomes=86852), "projection coverage")
+    return counts
 
 
 def quad(sq):
@@ -438,10 +446,11 @@ def geometry():
     return n
 
 
-def cheb(d, x):
-    t, u = F(1), F(x)
+def cheb(d, x, h=1):
+    # h**d T_d(x/h) has an integer recurrence for integer x and h.
+    t, u = 1, x
     for _ in range(d):
-        t, u = u, 2*x*u-t
+        t, u = u, 2*x*u-h*h*t
     return t
 
 
@@ -452,15 +461,48 @@ def filter_value(n, b, d, k):
     return z*quotient(cheb(d, F(n+b-2*k, n-b)), cheb(d, F(n+b, n-b)))
 
 
+def check_prescribed_filter(n, b, d):
+    # Enclose the positive numerator in (33) using binary logs and ln 2.
+    # Squaring then certifies the ceiling without rounding a square root.
+    low, high = log_bounds(F(n, b))
+    lo = b+(b+1+b*low)*LN[0]
+    hi = b+(b+1+b*high)*LN[1]
+    check(4*b*(d-1)**2 < n*lo**2 <= n*hi**2 <= 4*b*d**2, "prescribed degree")
+
+    # The common factor (n-b)**d cancels. For k>0 the absolute value
+    # of the product preceding the Chebyshev quotient is comb(k-1,b).
+    denominator = cheb(d, n+b, n-b)
+    check(denominator > 0 and filter_value(n, b, d, 0) == 1, "prescribed normalization")
+    for k in range(1, n+1):
+        numerator = comb(k-1, b)*abs(cheb(d, n+b-2*k, n-b))
+        check(2**b*numerator <= denominator and (k > b or numerator == 0),
+              "prescribed suppression")
+
+
 def filters():
-    cases = [(40, 1, 20), (80, 2, 42), (120, 4, 73)]
-    for n, b, d in cases:
+    selected = [(40, 1, 20), (80, 2, 42), (120, 4, 73)]
+    for n, b, d in selected:
         check(filter_value(n, b, d, 0) == 1, "filter normalization")
         for k in range(1, n+1):
             value = abs(filter_value(n, b, d, k))
             check(value <= F(1, 2**b) and (k > b or value == 0), "filter rejection")
-        check(sum(comb(n, i) for i in range(n+1)) == 2**n, "support count")
-    return len(cases)
+        check(sum(comb(n, i) for i in range(n+1)) == 2**n, "full binomial sum")
+
+    prescribed = [(40, 1, 20), (80, 2, 37), (120, 4, 58), (400, 1, 84)]
+    checks = 0
+    for n, b, d in prescribed:
+        check_prescribed_filter(n, b, d)
+        degree = d+b
+        if 2*degree <= n:
+            # Clear the entropy denominator in (34) before comparing.
+            scale = degree**degree*(n-degree)**(n-degree)
+            for B in (1, 4, 16**8):
+                count = sum(comb(n, j)*B**j for j in range(degree+1))
+                check(scale*count <= n**n*B**degree, "truncated product-map bound")
+                checks += 1
+    check(checks == 6, "truncated product-map coverage")
+    return dict(chebyshev_cases=dict(selected=selected, prescribed=prescribed),
+                truncated_product_map_checks=checks)
 
 
 SCALE = 1 << 104
@@ -792,11 +834,13 @@ def negative_controls():
 
 
 def main():
-    report = dict(status="PASS", concentration_checks=concentration(), four_cut_checks=test_four(), split=test_split(),
-                  ordered_pair_trials=words_and_tails(), resolution_cells=bucket_suite(),
-                  geometry_cases=geometry(), chebyshev_cases=filters(), gap_units=10**9,
+    report = dict(status="PASS", concentration_checks=concentration(), split=test_split(),
+                  ordered_pair_trials=words_and_tails(), geometry_cases=geometry(), gap_units=10**9,
                   four_gaps=gaps(), split_gaps=split_bounds(), exact_limit_cases=limits(),
                   extraction_cases=signs_and_selections(), negative_controls=negative_controls())
+    report.update(test_four())
+    report.update(bucket_suite())
+    report.update(filters())
     report["negative_count"] = len(report["negative_controls"])
     print(json.dumps(report, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
 
