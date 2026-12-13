@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using this work."
+title: "Two-Error Stability for Abelian Code Tensors, Multipartite SLOCC Strong Converses and Rate Separations, and a Sharp Walsh–Hadamard Rank Phase Transition"
+version: "1.0.0"
+date-released: "2026-12-13"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+abstract: >-
+  We bound the loss of Gaussian cut value of finite abelian subgroup and coset tensors
+  under simultaneous norm and divisibility errors and prove a sharp fidelity converse.
+  For transposed matching sums with nonzero complex weight, the two approximate rates
+  agree at fixed alphabet size 2^L for L at least two and exceed the exact rate for
+  large alphabets. Exact independent catalysts preserve all three rates. We give
+  bidirectional full-rank separations for every number of parties at least four and
+  determine the sharp CAT(0) antipodal ratio for even cycles. A separate determinant
+  argument gives the Walsh–Hadamard rank transition at half the binary logarithm
+  of the matrix order, with fixed linear slack.
+repository-code: "https://github.com/zxcipo753/abelian-code-tensors-slocc-strong-converse-walsh-hadamard"
+url: "https://github.com/zxcipo753/abelian-code-tensors-slocc-strong-converse-walsh-hadamard"
+preferred-citation:
+  type: unpublished
+  title: "Two-Error Stability for Abelian Code Tensors, Multipartite SLOCC Strong Converses and Rate Separations, and a Sharp Walsh–Hadamard Rank Phase Transition"
+  authors:
+    - family-names: "Wu"
+      given-names: "Peiwei"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: "Peng"
+      given-names: "Qian"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  month: 12
+  url: "https://github.com/zxcipo753/abelian-code-tensors-slocc-strong-converse-walsh-hadamard"
+  notes: "Preprint"

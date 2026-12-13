@@ -1,0 +1,2667 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=158mm,height=236mm,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{pict2e}
+\usepackage{microtype}
+\usepackage{hyperref}
+\definecolor{linkink}{RGB}{22,65,103}
+\hypersetup{colorlinks=true,allcolors=linkink,
+  pdftitle={Two-Error Stability for Abelian Code Tensors, Multipartite SLOCC Strong Converses and Rate Separations, and a Sharp Walsh–Hadamard Rank Phase Transition},
+  pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\e}{\mathbf e}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mds}{\mathrm{MDS}}
+\newcommand{\ex}{\mathrm{ex}}
+\newcommand{\van}{\mathrm{van}}
+\newcommand{\subexp}{\mathrm{sub}}
+\newcommand{\avH}{\overline H}
+\newcommand{\fnorm}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Bin}{Bin}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\setlength{\arraycolsep}{5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\textsc{Peiwei Wu and Qian Peng}\hfill
+  \textit{Abelian code tensors and Walsh--Hadamard rank}\hfill\thepage}%
+  \let\@evenhead\@oddhead\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\title{\fontsize{14.4}{18}\selectfont\bfseries
+  Two-Error Stability for Abelian Code Tensors,\\
+  Multipartite SLOCC Strong Converses and Rate Separations,\\
+  and a Sharp Walsh--Hadamard Rank Phase Transition}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove stability of the Gaussian cut value of every finite abelian
+subgroup or coset tensor under simultaneous Frobenius and divisibility
+errors. A single averaged spectral functional gives a sharp penalty for
+squared fidelity to all such targets. Applied to a four-party code, it
+gives exponential decay of fidelity even when the source and target
+agree on every cut rank and one-party marginal.
+
+For a transposed pair of superpositions of matchings with fixed
+complex weight $\lambda\ne0$, the exact rate tends to $1/\sqrt2$
+as the alphabet grows. The vanishing-error and subexponential-overlap
+rates agree at each alphabet size $2^L$, $L\ge2$, and tend to
+$(1+|\lambda|^2)/(\sqrt2+|\lambda|^2)$. Exact independent catalysts
+preserve all three rates. We obtain full-rank separations in both
+directions for every number of parties at least four, and determine
+the sharp antipodal comparison governing conversion on even cycles.
+An independent determinant argument locates the mixed-error rank
+transition for the unnormalized Walsh--Hadamard matrix at half the
+binary logarithm of its order, up to fixed linear slack.
+\end{abstract}
+
+\section{What can a local image approximate?}\label{sec:intro}
+
+Place four parties at the vertices of a square. A pair of independent
+labels shared along opposite sides can be sent along two unit segments.
+Sharing them along the diagonals costs two segments of length $\sqrt2$.
+Yet a linear combination of the two side matchings can have full rank
+across every cut. Can a local image of this sum have substantial overlap
+with a state carrying two independent symbols across each balanced cut?
+What if the desired state is itself a sum, with a diagonal term and a side
+term?
+
+We study one postselected branch of stochastic local operations and
+classical communication (SLOCC). Write $V\le U$ if a product of local
+linear maps sends $U$ to $V$, grouping copies at each party. We require
+a nonzero output. Rescaling the maps to contractions realizes such a
+branch up to a scalar, with arbitrarily small success probability allowed.
+For nonzero tensors in the same spaces we measure its quality by
+\[
+ F(V,Y)=\frac{|\ip{Y}{V}|^2}{\fnorm{V}^2\fnorm{Y}^2}.
+\]
+The inner product is linear in its second argument. All logarithms
+are binary unless indicated otherwise. Write $h(p)=-\sum_i p_i\log p_i$,
+with $0\log 0=0$, and $h_2(t)=h(t,1-t)$.
+
+The first question leads to a robustness problem. For an abelian code
+the exact spectral value is an integral of cut ranks in logarithmic
+units \cite[Appendix~A]{atg}. The argument for that formula copies data
+using differences of codewords. Even an arbitrarily small perturbation
+may have full support, where this operation has no such interpretation.
+Sections~\ref{sec:decoder}--\ref{sec:stability} use the annihilator as
+a local constraint and control every entry of the perturbation by a
+second moment. Section~\ref{sec:fidelity} turns stability into a bound
+on squared fidelity. On the square it gives an upper bound
+$(2q^{1-\sqrt2})^n$ at alphabet size $q$ for the first question
+(Theorem~\ref{thm:square}).
+
+For the second question, \texttt{xingzhicn} introduced the transposed
+pair at weight two and proved the exact large-alphabet limit
+\cite{xpair,xnote}. Isolating the crossing by projection suffices for
+an exact converse. On many copies the same projection can discard
+almost all the target norm. In Section~\ref{sec:rates} we retain
+typical terms of an orthogonal expansion for preparation and use a
+different orthogonal decomposition into local projections for the
+converse. A polynomial in the number of copies outside the target
+line connects the two approximation criteria at fixed dimension.
+The gap already occurs at alphabet size $16$ and weight $32$.
+
+Section~\ref{sec:split} splits a register to preserve full cut ranks in
+every order. Section~\ref{sec:circle} instead changes the geometry,
+replacing the diagonals of the square by the antipodes of an even
+cycle. After a comparison with earlier work in Section~\ref{sec:related},
+Section~\ref{sec:walsh} treats the effect of scale on divisibility
+for matrices.
+
+\subsection{Spectral inputs and conventions}\label{sec:inputs}
+
+Sections~\ref{sec:decoder}--\ref{sec:circle} use unconditional theorems
+of OpenAI, \emph{Arithmetic tensor geometry} \cite{atg}, abbreviated ATG.
+We give the precise inputs below. In particular we invoke the existence
+of modular Euclidean flats in every positive dimension
+\cite[Theorem~5.8]{atg}. We do not reprove that theorem. Its dimension
+induction uses the shared-label case developed in ATG. Our extension to
+subgroups enters only after that induction. We use no conjectural
+arithmetic hypothesis, including the conjectures of Schanuel and Vojta,
+the $abc$ conjecture and the extended Riemann hypothesis (ERH).
+We use no adelic transfer theorem.
+
+\paragraph{Ordinary values.}
+Fix $\F=\R$ or $\C$ and $k\ge1$. A finite nonempty list of tensor
+factors, or legs, has positions $x_j\in\R^k$ with underlying set $S$.
+Factors at the same site are grouped. For $I\ne\varnothing$ let
+$D_I(d)=\sum_{a=1}^d\bigotimes_{i\in I}e_a$ be a common label, with
+one-dimensional factors elsewhere. A two-site label is a wire.
+A spectral point $\varphi$ on a finite set of at least two parties
+preserves zero and one, is monotone under restriction, multiplies
+on tensor products and adds on direct sums with disjoint blocks at
+every party. Its values are nonnegative real numbers.
+
+In an ordinary spectral space the values $H$ on each finite set of
+positive diameter have the form $a\log\varphi$ for a common scale $a>0$
+on that set. They are compatible under adjoining trivial factors,
+and $H(D_{\{x,y\}}(2))$ equals the distance between $x$ and $y$.
+At a single point the value of every nonzero tensor is zero. Set
+$H(0)=-\infty$. Write $\delta_H(I)=H(D_I(2))$. Then $a=\delta_H(S)$
+on $S$, and comparison of powers gives
+$H(D_I(d))=\delta_H(I)\log d$. For every system on the \emph{whole}
+Euclidean $k$-flat the diagonal law \cite[Theorem~4.2]{atg} gives
+\begin{equation}\label{eq:width}
+ \delta_H(I)=\Delta(I):=\sqrt{2\pi}\,\E\max_{x\in I} g\cdot x,
+ \qquad g\sim N(0,I_k).
+\end{equation}
+Use the rotation-invariant measure $\sigma$ on the unit sphere for which
+$\int f(v)\,d\sigma(v)=\sqrt{2\pi}\,\E f(g)$ for positively homogeneous
+$f$ of degree one. This follows by separating the Gaussian radius and
+direction and includes the two directions when $k=1$.
+
+Write $P_k(V)=\sup_H H(V)$ over all ordinary whole-flat systems over
+the specified field, at the given placement. Such systems exist by
+\cite[Proposition~3.1 and the beginning of \S6]{atg}. A nonzero entry
+gives a restriction to the unit, so every nonzero tensor has nonnegative
+value. Each $H$ is invariant under local isomorphisms and additive on
+tensor products. Thus $P_k(V^{\otimes n})=nP_k(V)$, whereas for
+different factors we use only subadditivity. For fixed blocks $U,V\ne0$
+we will also use the following strict comparison
+\cite[Proposition~3.1]{atg}. If $\varphi(V)<\varphi(U)$ at every
+spectral point on the parties $S$, one integer $K$ suffices for
+\begin{equation}\label{eq:strict}
+ V^{\otimes h}\le D_S(K)\otimes U^{\otimes h}\qquad(h\ge1).
+\end{equation}
+This comparison ranges over the entire finite-party spectrum.
+
+\paragraph{Movement, sums and uniform bounds.}
+By \cite[\S3.2]{atg}, moving a leg of dimension $d$ a distance $l$
+changes a nonzero tensor's value by at most $l\log d$, using a wire
+in either direction. In particular points at zero distance can be
+identified. A tree joining $S$ supplies a common bit by equating
+all incident labels at each vertex, so its length bounds $\delta_H(S)$.
+For tensors in the same output spaces,
+\begin{equation}\label{eq:sum}
+ H\Big(\sum_{i=1}^m V_i\Big)\le\max_i H(V_i)+\delta_H(S)\log m.
+\end{equation}
+Indeed the sum is a restriction of the direct sum. Apply additivity of
+$\varphi$ on the output sites after deleting unused factors. Grouping
+coincident sites adds only unused mixed blocks, and at a single site
+the assertion holds directly.
+
+A \emph{uniform bound} holds at every nonexpansive image of the given
+positions in a complete ordinary spectral space. It scales by $l>0$
+under dilation of the positions by $l$, by rescaling the comparison
+space. Uniform bounds add under network contraction at coincident
+positions \cite[\S7]{atg}. Specifically, extend the image space to a
+complete geodesic spectral space, which is CAT(0) by
+\cite[Proposition~3.3 and Theorem~3.4]{atg}. The metric extension
+theorem used in ATG, \S7, extends the nonexpansive map on the output
+positions to all the interior positions. Now each contraction is local.
+
+A bound on the whole flat can be tested by adjoining wires. Given
+finitely many $V\ne0$ with $P_k(V)\le b_V$ and $\delta>0$, there is a
+common product $P$ of binary wires on finitely many sites, possibly
+including new sites, such that at every nonexpansive image
+\begin{equation}\label{eq:probe}
+ H(V)+H(P)\le b_V+w(P)+\delta.
+\end{equation}
+Here $w(P)$ is the sum of the original lengths. Apply
+\cite[Lemma~8.2]{atg} to each tensor and multiply the wire products.
+Each extra wire costs at most its original length.
+
+\paragraph{The boundary estimate.}
+We use \cite[Lemma~7.1]{atg}, which applies the high-precision
+comparison of \cite[Theorem~6.1]{atg} in the modular flat supplied by
+Theorem~5.8 there. Fix finitely many terminals in $\R^k$ and finitely
+many hyperplanes through the origin. As $N\to\infty$, let a nonzero
+array $B_N$ with entries $0,\pm1$ have legs of dimensions $d_i$ at
+terminals $z_i$, with $\sum_i\log d_i=O(N)$. For every unit direction
+$v$ off the hyperplanes let $I_v$ be a set of legs constant on each open
+chamber. Suppose projection of the support of $B_N$ to the legs in
+$I_v$ is a bijection onto \emph{all} their assignments. If $B'_N$ has
+uniform bound $M_N\ge0$, then
+\begin{equation}\label{eq:boundary}
+ M_N\ge \mathcal F(B_N)-o(N),\qquad
+ \mathcal F(B_N):=\int\sum_{i\in I_v}(\log d_i)\,v\cdot z_i\,d\sigma(v)
+\end{equation}
+under either of the following precision hypotheses.
+\begin{itemize}
+\item The maximum absolute entry of $B_N-B'_N$ is $2^{-\omega(N)}$.
+\item For fixed even $D\ge2$ and $\lambda_N\to\infty$, write
+$B_N-B'_N=G_N+E_N$, with
+\[
+ G_N\in D^{\lceil\lambda_N N\rceil}\Z\ \text{entrywise},\qquad
+ \|E_N\|_\infty\le D^{-\lambda_N N},\qquad D^{h_N}E_N\ \text{integral},
+\]
+where $h_N$ is a nonnegative integer with $\log(2+h_N)=o(N)$.
+\end{itemize}
+The estimate holds on subsequences. The selected sets need only meet
+the chamber and bijection conditions. This freedom will allow us to
+move all boundary legs onto one fixed mesh.
+
+For the underlying Euclidean theory see also
+\cite[Lemma~2.2 and Theorems~1.1, 4.3, 5.3]{euclid}.
+The exact code evaluations we use are \cite[Theorem~A.1 and
+Proposition~A.5]{atg}. For shared labels, ATG proves the two-error
+inequality in Theorem~8.1, the correlation inequality in Theorem~8.3,
+and the simultaneous average in Corollary~8.4. We adapt the arguments
+of \cite[\S\S8.2--8.3]{atg} to the larger target class. In particular,
+we repeat the simultaneous-test argument since an average valid for
+shared labels alone need not a priori work for the new tests.
+
+\section{One network for every projection order}\label{sec:decoder}
+
+Let $J$ be a finite nonempty set, $A=\prod_{j\in J}A_j$ a product of
+finite abelian groups, and $C\le A$. The code tensor and its squared norm
+are
+\[
+ T_C=\sum_{c\in C}\bigotimes_{j\in J}e_{c_j},\qquad
+ \fnorm{T_C}^2=|C|.
+\]
+Translation to $T_{u+C}$ is a local permutation. It preserves both
+the Frobenius norm and all entrywise grids.
+
+\subsection{Cut ranks and increments}
+
+For $U\subseteq J$ write $\pi_U$ for projection and $U^c=J\setminus U$.
+The support of a nonzero row of the $U\mid U^c$ flattening is a coset of
+$\pi_{U^c}\ker(\pi_U|_C)$, of size $|C|/|\pi_U C|$. These cosets
+coincide or are disjoint and cover $\pi_{U^c}C$. Applying the same
+argument to columns gives equal-sized all-ones rectangles, up to zero
+padding. Thus the rank and normalized squared Schmidt coefficients are
+\begin{equation}\label{eq:rank}
+ r_C(U)=\frac{|\pi_U C|\,|\pi_{U^c}C|}{|C|},
+ \qquad \frac1{r_C(U)}\quad\text{with multiplicity }r_C(U)
+\end{equation}
+on the nonzero spectrum. This is the size of the classical state space
+at a cut \cite{forney93}, with the general quotient and duality
+in \cite[\S V]{forney}.
+
+Set $f(U)=\log|\pi_U C|$. In direction $v$ order the indices by
+decreasing $u_i=v\cdot x_i$, breaking ties by a fixed order. For the
+predecessors $P_i$ of $i$ set
+$a_i(v)=f(P_i\cup\{i\})-f(P_i)$. Every whole-flat system gives the
+same price $H(T_C)=w$ by \cite[Appendix~A]{atg}, where
+\begin{equation}\label{eq:code}
+ \begin{aligned}
+ w=H_C(x)
+ &=\frac{\sqrt{2\pi}}2\,\E_g\int_\R
+      \log r_C\big(\{i:g\cdot x_i>t\}\big)\,dt\\
+ &=\int\sum_i a_i(v)u_i\,d\sigma(v).
+ \end{aligned}
+\end{equation}
+Indeed the sum in the second line equals
+$f(J)\min_i u_i+\int_{\min u_i}^{\max u_i} f(\{i:u_i>t\})\,dt$
+by telescoping. Add the expression for $-v$ and use
+$\log r_C(U)=f(U)+f(U^c)-f(J)$ to recover the first line.
+A tied group contributes its total increment times the common height.
+
+\subsection{Complementary digits}
+
+A projection order tells us how much information can be chosen freely
+at each coordinate. The difficulty is to wire the code to a second
+array before knowing the order. We need actual digit positions that
+exchange free and prescribed roles for every order, even if the
+conditional subgroup at a coordinate changes.
+
+\paragraph{Characters and cyclic coordinates.}
+Every homomorphism $\chi:H\to\mathbb Q/\Z$ on a subgroup of a finite
+abelian group extends to the group. To adjoin $a$ of order $d$ modulo
+$H$, choose $t$ with $dt=\chi(da)$ by dividing a rational representative
+by $d$. Send $x+na$ to $\chi(x)+nt$ for $x\in H$. Two presentations
+differ by a multiple of the relation $da\in H$, so this is well-defined
+and additive. Iterate. Exponentiation by $2\pi\mathrm i$ gives the usual
+unitary characters.
+
+For the exponent $m=\prod_p p^{e(p)}$ of $A$, the Chinese remainder
+idempotents, one modulo one primary power and zero modulo all others,
+act by integer multiplication. They preserve $C$ and split it into
+its primary parts. Each primary part of an alphabet splits into cyclic
+factors as follows. In a nontrivial abelian $p$-group choose $a$ of
+maximum order $p^e$. Extend the character sending $a$ to $1/p^e$.
+All its values are killed by $p^e$, so identifying $n/p^e$ with $na$
+gives a retraction onto $\langle a\rangle$. Repeat on its kernel.
+This refines the ambient alphabet. The subgroup $C$ can still couple
+different cyclic factors for the same prime.
+
+Regard each nontrivial cyclic factor $A_i=\Z/p_i^{e_i}\Z$ as a separate
+port at its original position, retaining trivial sites where needed.
+The resulting basis permutation preserves the errors, and the cuts in
+\eqref{eq:code} never split a site. We use the same notation $A,C$ in
+these coordinates. The pairing
+\[
+ [c,b]=\sum_i c_i b_i/p_i^{e_i}\pmod 1,\qquad
+ C^\perp=\{b\in A:[c,b]=0\text{ for all }c\in C\}
+\]
+lists all characters by the images of the cyclic generators.
+By extension, restriction to $C$ is onto its $|C|$ characters. Hence
+$|C^\perp|=|A|/|C|$ and $(C^\perp)^\perp=C$ by inclusion and counting.
+Our local check will be the integer indicator $T_{C^\perp}$.
+
+\begin{lemma}[Opposite orders]\label{lem:digits}
+Temporarily number the ports in any chosen order. Read $C$ forwards
+and $C^\perp$ backwards. At port $j$ write $p=p_j$, $a=e_j$, and set
+\[
+ K_j=\{c_j:c\in C,\ c_{<j}=0\},\qquad
+ K'_j=\{b_j:b\in C^\perp,\ b_{>j}=0\}.
+\]
+If $K_j=p^{\ell_j}\Z/p^a\Z$, then
+\begin{equation}\label{eq:dual}
+ K'_j=K_j^\perp=p^{a-\ell_j}\Z/p^a\Z .
+\end{equation}
+The upper $a-\ell_j$ digits of the code symbol and the upper $\ell_j$
+digits of the check symbol are free. On either side the remaining
+digits depend only on symbols already read on that side.
+\end{lemma}
+
+\begin{proof}
+The preimage of $K_j$ in $\Z$ is generated by a divisor of $p^a$, giving
+$0\le\ell_j\le a$. Pair witnesses for $K_j$ and $K'_j$. Only the $j$th
+term survives, proving $K'_j\subseteq K_j^\perp$. Conversely, if $z$
+kills $K_j$, then
+\[
+ \pi_{<j}c\longmapsto -zc_j/p^a\pmod 1
+\]
+is well-defined on $\pi_{<j}C$ since the $j$th symbols of two lifts
+differ by an element of $K_j$. Extend this character to the earlier
+ambient factors and represent it by $b_{<j}$. Appending $z$ and then
+zeros gives a word of $C^\perp$. Finally $p^a\mid p^{\ell_j}z$ is
+equivalent to $p^{a-\ell_j}\mid z$, proving \eqref{eq:dual}.
+
+For a feasible prefix, subtracting two extensions and then adding
+zero-prefix witnesses shows that the possible $j$th symbols form
+exactly one coset of $K_j$. Their canonical representatives are
+\begin{equation}\label{eq:digits}
+ s+p^{\ell_j}h,\qquad 0\le s<p^{\ell_j}\ \text{fixed},\qquad
+ 0\le h<p^{a-\ell_j}.
+\end{equation}
+The two terms have disjoint digit ranges, so assembling them makes
+no carry. Every choice continues a feasible prefix. Induction makes
+the free digits independent parameters in bijection with $C$.
+Use \eqref{eq:dual} with a feasible suffix for the reverse assertion.
+\end{proof}
+
+The computation of $s$ itself may involve carries. For example take
+$c_1,c_2$ modulo four and $c_3$ modulo eight with
+$c_3\equiv c_1+c_2\pmod4$. At $c_1=c_2=1$ the residue is $2$,
+and $c_3$ can be $2$ or $6$. Only the high bit is free. This is why
+we use the original cyclic group law to find the residue.
+
+Number digits from the low end starting at zero. Connect the code
+and check digits of port $i$ by
+\begin{equation}\label{eq:reversal}
+ h\ \longleftrightarrow\ e_i-1-h,\qquad
+ b_{i,e_i-1-h}=\rho_{i,h}(c_{i,h})\qquad(0\le h<e_i),
+\end{equation}
+where each $\rho_{i,h}$ is any permutation of the $p_i$ symbols.
+Multiply each connection by an arbitrary sign depending on $c_{i,h}$.
+The low $\ell_i$ code digits meet the high $\ell_i$ check digits.
+All other connections run from prescribed check digits to free code
+digits, using the inverse permutations. Thus every free digit meets
+a prescribed one with the \emph{same} reversal for all orders.
+An unrestricted permutation of a whole symbol could mix the two
+ranges. Even the identity wiring fails for the graph
+$\{(z\bmod 2,z):z\in\Z/4\Z\}$ read parity first, since the high bit
+of the second coordinate is free at both ends.
+
+\subsection{The lattice and its boundary}\label{sec:box}
+
+Let $r\ge1$ be the number of cyclic ports. Give each port a separate
+axis in $\Z^r$ with basis $\e_i$, and define the linear placement
+$\pi(\e_i)=x_i$. Coincident ports still have distinct axes.
+For an integer $R\ge1$ let
+\[
+ \mathcal O=\{1,\ldots,R\}^r,\qquad
+ \cY_R=\bigcup_{i=1}^r(\mathcal O+\e_i),\qquad M_R=|\cY_R|.
+\]
+At every center $o\in\mathcal O$ place a copy of $T_C$, called a tile,
+with port $i$ at $\pi(o+\e_i)/R$. At each $y\in\cY_R$ put all ports of
+one check $T_{C^\perp}$ at $\pi(y)/R$. Its port $i$ connects by
+\eqref{eq:reversal} to the tile at $y-\e_i$ if present. Otherwise
+its digits are external legs. We may choose different permutations
+and signs on every internal digit edge. Registers remain distinct
+whenever their locations coincide.
+
+Fix distinct integers $\tau_i$ and put $\tau(o)=\sum_i\tau_i o_i$.
+For $v$ outside the hyperplanes $v\cdot(x_i-x_j)=0$ for distinct
+positions, order the ports by decreasing lexicographic pairs
+$(v\cdot x_i,\tau_i)$. Process the centers $y-\e_i$, present or missing,
+by decreasing pairs $(v\cdot\pi(o),\tau(o))$, with residual ties arbitrary.
+If port $h$ is later than $i$, then
+\begin{equation}\label{eq:schedule}
+ \big(v\cdot\pi(y-\e_h),\tau(y-\e_h)\big)>
+ \big(v\cdot\pi(y-\e_i),\tau(y-\e_i)\big).
+\end{equation}
+This comparison is strict even at equal physical heights.
+
+Specify as inputs just the free check digits on the external ports.
+When center $o$ is reached, the check at $y=o+\e_i\in\cY_R$ can
+supply its prescribed digits at $i$. Indeed it needs only the free
+check digits at later ports, already available by \eqref{eq:schedule}
+or supplied externally. It needs no free digit at $i$. For a present
+center these prescribed digits give all the free tile digits. Decode
+the tile and pass its prescribed digits to the checks as their free
+digits. For a missing center record the prescribed check digits as
+boundary outputs. Each step is feasible by Lemma~\ref{lem:digits} and
+is forced by the input. In particular each check completes to its
+unique word.
+
+Consequently every input has exactly one full extension, including
+the internal indices. No signed contributions can cancel at a
+supported boundary word. The boundary tensor has entries $0,\pm1$
+and its support has the determining projections required in
+\eqref{eq:boundary}. Only the choice of inputs and the schedule vary
+with the chamber.
+
+\paragraph{Counting and flux.}
+Take $t=R^3$ parallel copies of the box with separate registers. Put
+\[
+ n=tR^r,\qquad N=tR^{r-1},\qquad n=RN .
+\]
+Each port type has $M_R-R^r$ missing copies per box. Indeed
+$M_R=R^r-1+rR^{r-1}$, since inside the box only the all-ones point
+is missing and outside it exactly one coordinate is $R+1$.
+Write $s_i=\log |A_i|$. The increment
+$a_i(v)=(e_i-\ell_i)\log p_i$ counts the free tile bits at port $i$
+by \eqref{eq:digits}. The check input count there is $s_i-a_i(v)$,
+with total $b_*=\log|C^\perp|$ per check. The total boundary size
+in bits and the number of input bits are respectively
+\begin{equation}\label{eq:bits}
+ t(M_R-R^r)\sum_i s_i=O(N),\qquad
+ A_{\rm in}=t(M_R-R^r)b_* .
+\end{equation}
+Here a bit count is the logarithm of a dimension, possibly nonintegral.
+The ideal squared boundary norm is $2^{A_{\rm in}}$.
+
+To find the integrand in \eqref{eq:boundary}, count every free check
+digit and subtract the ones supplied internally. This gives
+\[
+ \frac{t}{R}\left[
+ b_*\sum_{y\in\cY_R}v\cdot\pi(y)
+ -b_*\sum_{o\in\mathcal O}v\cdot\pi(o)
+ -R^r\sum_i s_i u_i+R^r\sum_i a_i(v)u_i\right].
+\]
+The first three terms integrate to zero by symmetry. Thus the flux
+before any movement of the terminals is exactly $Nw$ by \eqref{eq:code}.
+
+\subsection{A second moment independent of contraction order}
+
+The decoder applies to the ideal entries. To handle errors, consider
+any finite network with arbitrary real or complex vertex arrays $V_z$.
+Independently on each internal edge $e$ of dimension $d_e$ put
+\[
+ S_e(a,b)=\xi_{e,a}\one_{\{b=\rho_e(a)\}},
+\]
+using a uniform permutation and independent uniform signs for each
+input symbol, all mutually independent. Orient the edges arbitrarily.
+If $W$ is the contracted array, then
+\begin{equation}\label{eq:moment}
+ \E\fnorm{W}^2=\frac{\prod_z\fnorm{V_z}^2}
+                         {\prod_{e\ \mathrm{internal}}d_e}.
+\end{equation}
+Indeed the two assignments in the expanded square agree on external
+indices. On each internal edge, signs kill unequal first indices and
+the remaining permutation average gives
+\[
+ \E S_e(a,b)\overline{S_e(a',b')}=
+      d_e^{-1}\one_{\{a=a'\}}\one_{\{b=b'\}} .
+\]
+This identifies the two copies of each endpoint but leaves the
+two ends of the edge free to sum \emph{separately}. The sum factors
+by vertex, proving \eqref{eq:moment} even for cyclic networks.
+The reversal merely specifies which endpoints are paired.
+
+Each tile supplies one complete set of internal digit edges. Thus
+the right side of \eqref{eq:moment} becomes
+\begin{equation}\label{eq:cancellation}
+ |C|^n |C^\perp|^{tM_R}|A|^{-n}
+ =|C^\perp|^{t(M_R-R^r)}=2^{A_{\rm in}} .
+\end{equation}
+Replacing one tile by $V$ multiplies this by $\fnorm{V}^2/|C|$,
+regardless of where its entries are supported. Extra tensor factors
+common to the old and new tile cancel in this ratio.
+
+\section{Two simultaneous errors}\label{sec:stability}
+
+\begin{theorem}[Two-error stability]\label{thm:stability}
+Let $Y=T_{u+C}$ at a finite placement as above and $w=H_C(x)$.
+Fix an even integer $D\ge2$ and integers $B\ge0$, $Q\ge1$. Suppose
+\[
+ Y=Z+L+G,\qquad Z\in D^{-B}\Z,\qquad G\in D^Q\Z
+ \quad\text{entrywise}.
+\]
+For $\F=\R$ or $\C$ put
+\[
+ \epsilon=\frac{\fnorm{L}}{\fnorm{Y}},\quad
+ \alpha=\log(1+3\epsilon),\quad \beta=\frac{B}{B+Q},\quad
+ \theta=1-\alpha-\beta .
+\]
+Write $K_V=\max\{0,P_k(V)-w\}$ for $V\ne0$ and $K_0=0$.
+If $\theta>0$, then $Z\ne0$ and
+\begin{equation}\label{eq:twoerror}
+ \boxed{\ \theta\big(w-P_k(Z)\big)
+ \le\alpha K_L+\beta K_G+\Delta(S)h(\theta,\alpha,\beta).\ }
+\end{equation}
+When $G=0$ the same conclusion holds for arbitrary $Z,L$ over $\F$
+with $\beta=0$ and $\theta>0$. In both cases $K_L,K_G$ are at most
+\[
+ \chi_C=\min_{z\in\R^k}\sum_{j\in J}\|x_j-z\|\log |A_j|-w .
+\]
+\end{theorem}
+
+\begin{remark}
+For every fixed $s>1$ one may replace $\alpha$ by
+$\alpha_s=\log_s(1+(1+s)\epsilon)$ and $\theta$ by $1-\alpha_s-\beta$
+whenever the latter is positive.
+Use $s^{j-\ell n}$ in the tail estimate below and observe that
+$\alpha_s<1$ implies $\epsilon<(s-1)/(s+1)<1$.
+\end{remark}
+
+The key difference of scales is $n=RN$ tiles against $O(N)$ boundary
+bits. An exponential tail in $n$ therefore meets the high-precision
+requirement at scale $N$. We will discard two such tails, one measured
+by norm and the other by divisibility. The entropy term pays for
+summing the surviving patterns.
+
+\begin{proof}
+Gathering all legs at $z$ gives the stated common bound by the
+movement estimate applied to each tensor, including $Y$. The minimum
+exists by coercivity unless all weights vanish, when any point works.
+If $Z=0$, every unit entry of $Y$ differs from the corresponding
+multiple of $D^Q$ by at least one. In the grid-free case $L=Y$.
+Both contradict $\epsilon<1$. Translate the coset to $C$.
+
+\paragraph{Choosing the cutoffs.}
+Suppose \eqref{eq:twoerror} fails. Then $d=w-P_k(Z)>0$, so $w>0$
+and at least two distinct sites occur. For $s,u\ge0$ with
+$z=1-s-u>0$ put
+\[
+ f(s,u)=\frac{sK_L+uK_G+\Delta(S)h(z,s,u)}{z}.
+\]
+The function is nondecreasing in each argument. This is immediate
+for the linear terms divided by $z$, and in the interior
+\[
+ z^2\frac{\partial}{\partial s}\frac{h(z,s,u)}{z}
+ =-(1-u)\log s-u\log u\ge0 .
+\]
+Use symmetry and continuity on the axes. Since $f(\alpha,\beta)<d$,
+choose $\ell>\alpha$ and $u>\beta$ with $\ell+u<1$ and
+$f(\ell,u)<d$. In the grid-free case take $u=0$. For every probability
+vector $p=(p_Z,p_L,p_G)$ with $p_L\le\ell$, $p_G\le u$, we have
+\begin{equation}\label{eq:margin}
+ p_Zd-p_LK_L-p_GK_G-\Delta(S)h(p)
+ \ge (1-\ell-u)\big(d-f(\ell,u)\big)=:c>0.
+\end{equation}
+
+\paragraph{Two wire tests.}
+Fix $\delta>0$ with $3\delta<c/2$. Use \eqref{eq:probe} on the
+nonzero members of $Z,L,G$ with common wire product $P$, and
+separately on the binary selector $J_S=D_S(2)$ with product $P_0$.
+At every nonexpansive image of the union,
+\begin{equation}\label{eq:probes}
+ \begin{aligned}
+ H(V)+H(P)&\le w+w(P)+k_V+\delta,
+ & (k_Z,k_L,k_G)&=(-d,K_L,K_G),\\
+ H(J_S)+H(P_0)&\le \Delta(S)+w(P_0)+\delta .
+ \end{aligned}
+\end{equation}
+The second test keeps the coefficient of entropy at the Euclidean
+width even on images whose natural tree bound is larger. Enlarge each
+tile to
+\[
+ Y_*=Y\otimes P\otimes P_0^{\otimes2},\qquad
+ w_*=w+w(P)+2w(P_0).
+\]
+Each wire is the indicator of a binary diagonal subgroup. Thus $Y_*$
+is itself a subgroup tensor of price $w_*$. Apply the box construction
+to this code, fixing all probe sites and the resulting number $r$ of
+ports before $R$ grows. Its ideal boundary $B_N$ has $O(N)$ bits and
+flux $Nw_*$. In tile expansions we display only the factor replacing $Y$.
+
+\paragraph{The small-norm tail.}
+Use independent signed permutations as in \eqref{eq:moment}, making
+one choice for the entire expansion. First expand $Y=L+(Y-L)$.
+Keeping $Y-L$ together is essential since $Z$ and $G$ can be large
+and nearly cancel. For a specified pattern with $j$ occurrences of
+$L$, equations \eqref{eq:moment}--\eqref{eq:cancellation} give a root
+mean square Frobenius norm of
+\[
+ 2^{A_{\rm in}/2}\epsilon^j
+ \left(\frac{\fnorm{Y-L}}{\fnorm{Y}}\right)^{n-j}
+ \le 2^{A_{\rm in}/2}\epsilon^j(1+\epsilon)^{n-j}.
+\]
+Let $E_N$ be the sum over $j>\ell n$. The triangle inequality in the
+Hilbert space of random arrays gives
+\begin{align*}
+ \big(\E\fnorm{E_N}^2\big)^{1/2}
+ &\le 2^{A_{\rm in}/2}\sum_{j>\ell n}\binom nj
+                       \epsilon^j(1+\epsilon)^{n-j}\\
+ &\le 2^{A_{\rm in}/2}\big[2^{-\ell}(1+3\epsilon)\big]^n .
+\end{align*}
+In the tail insert $2^{j-\ell n}\ge1$ and sum the full binomial.
+The bracket is $2^{\alpha-\ell}<1$. Fix a realization whose norm
+meets this bound. Its ideal boundary still works in every chamber.
+Since $A_{\rm in}=O(N)$ and $n=RN$, we have
+$\|E_N\|_\infty\le 2^{-\Omega(n)}=2^{-\omega(N)}$.
+
+\paragraph{The divisible tail.}
+On the grids $D^B L$ and $D^B(Y-L)$ are integral. The checks, probes
+and signed permutations are integral, so $D^{Bn}E_N$ is integral.
+Only in the retained terms expand $Y-L=Z+G$. Each pattern with
+$j'>un$ copies of $G$ lies entrywise in
+\[
+ D^{j'Q-(n-j')B}\Z\ \subseteq\
+ D^{\lceil (uQ-(1-u)B)n\rceil}\Z .
+\]
+The exponent grows linearly in $n$ since $u>\beta$. Let $G_N$ be the
+sum of these patterns. For a sufficiently small constant $\kappa>0$,
+$\lambda_N=\kappa R$ and $h_N=Bn$ meet the second precision condition
+of \eqref{eq:boundary}, including $\log(2+Bn)=O(\log N)$. No division
+by a group order occurs, so the primes of the alphabets need not
+divide $D$. In the grid-free case put $G_N=0$ and use the first
+precision condition.
+
+\paragraph{Local sums.}
+The remaining patterns give $B'_N=B_N-E_N-G_N$. A selector over
+the entire growing box could be too costly. Instead, fix the counts of
+$Z,L,G$ among the $t$ tiles \emph{at each center} and first sum all
+patterns with those counts. For any admissible count array the choices
+form a Cartesian product over centers, so by multilinearity the sums
+can be taken separately there. A center with frequencies $p(o)$ has
+$M_o$ arrangements, where
+\[
+ b_o:=t^{-1}\log M_o\le h(p(o))\le\log 3<2 .
+\]
+Indeed those arrangements have total probability
+$M_o2^{-t h(p(o))}\le1$ under the empirical law.
+
+For the moment use unscaled locations. Absorb the signed digit maps
+into the tiles. They are local isomorphisms fixed across all arrangements.
+The probes therefore factor out of the sum at each center. In every
+nonexpansive image, a translated copy of \eqref{eq:probes} bounds
+each data arrangement together with $P^{\otimes t}$ by adding $t$
+inequalities. Form the sum of the data tensors on the original sites
+$S$ of that translated tile using \eqref{eq:sum}, then restore the
+common probes. To charge the selector against the two copies of
+$P_0$ per tile, use $0\le b_o<2$ and \eqref{eq:probes} to obtain
+\begin{align*}
+ b_o H(J_S)+2H(P_0)
+ &=b_o[H(J_S)+H(P_0)]+(2-b_o)H(P_0)\\
+ &\le 2w(P_0)+h(p(o))\big(\Delta(S)+\delta\big).
+\end{align*}
+Only the numerical estimates use real coefficients. The construction
+uses integer numbers of wires. These bounds also apply when sites
+collapse. Zero terms may be omitted.
+
+Each check costs zero at its single site. By network composition and
+concavity of entropy, averaging over centers gives a uniform bound
+per tile of
+\[
+ w_*-p_Zd+p_LK_L+p_GK_G+\Delta(S)h(p)+3\delta,\qquad
+ p=R^{-r}\sum_{o\in\mathcal O}p(o).
+\]
+The global frequencies obey both cutoffs. By \eqref{eq:margin} the
+bound is at most $w_*-\eta$ for some fixed $0<\eta<w_*$.
+Dividing all positions by $R$ yields the uniform bound
+$N(w_*-\eta)$ for the contraction of each count array.
+
+\paragraph{A fixed set of terminals.}
+All scaled boundary locations lie in a fixed bounded region. If the
+total number of boundary bits is at most $C_0N$, choose a finite mesh
+of covering radius $\rho$ with
+$\rho C_0\max\{1,\sigma(\mathbb S^{k-1})\}\le\eta/4$.
+Move each external leg to a nearest mesh point, keeping its own
+register. The movement estimate, or a wire for each displaced leg,
+adds at most $\eta N/4$ to the uniform bound. The integrated absolute
+change in flux is at most $\eta N/4$. The entries, errors and
+support bijections stay unchanged, with input sets indexed by the
+original fixed chambers.
+
+There are at most $(t+1)^{3R^r}$ count arrays. On the mesh a fixed
+tree bounds the selector price per bit in every nonexpansive image.
+Thus summing over arrays adds $O(R^r\log(t+1))=o(N)$, since $t=R^3$.
+The resulting uniform bound on $B'_N$ is at most
+$N(w_*-3\eta/4)+o(N)$. The boundary estimate \eqref{eq:boundary}
+requires at least $N(w_*-\eta/4)-o(N)$. This contradiction proves
+\eqref{eq:twoerror}.
+\end{proof}
+
+In particular an integral lift $Z\equiv Y\pmod D$ for any even $D$
+has $P_k(Z)\ge w$. Take $B=0$, $Q=1$ and $L=0$.
+
+\section{A sharp fidelity penalty}\label{sec:fidelity}
+
+For the norm problem we can use complex phases. Averages of local
+maps will project onto the line of a code tensor. The number of
+samples needed to approximate that projection determines the penalty.
+
+\begin{theorem}[Fidelity and simultaneous tests]\label{thm:fidelity}
+Let $Y=T_{u+C}$ have price $w=H_C(x)$ and take $\F=\C$ or $\R$.
+Every nonzero $X$ in its format with $F=F(X,Y)>0$ satisfies
+\begin{equation}\label{eq:fidelity}
+ \boxed{\ P_k(X)+\Delta(S)\log(1/F)\ge w.\ }
+\end{equation}
+For fixed $k$ and field there is a single probability measure $\mu$
+on the ordinary whole-flat systems for which the same inequality holds
+with $P_k$ replaced by
+$\avH(X)=\int H(X)\,d\mu(H)$, simultaneously for all these tests.
+The average is restriction monotone and additive on tensor products.
+The coefficient $\Delta(S)$ is optimal at every positive-width
+placement for a bound uniform over code targets.
+
+In particular, if $V\ne0$ is a local image of $U^{\otimes m}$ in the
+format of $Y^{\otimes n}$ on the same parties and $\Delta(S)>0$, then
+\begin{equation}\label{eq:strong}
+ F(V,Y^{\otimes n})\le
+ \min\big\{1,\,2^{(mP_k(U)-nw)/\Delta(S)}\big\}.
+\end{equation}
+One may use $\avH(U)$ in place of $P_k(U)$.
+\end{theorem}
+
+\begin{proof}
+First work over $\C$ and translate the coset to $C$. Choose a uniform
+character $\chi$ trivial on $C$ and independently a uniform $c\in C$.
+On the full product basis put $U_{\chi,c}e_a=\chi(a)e_{a+c}$.
+These are products of local unitaries. If $a\notin C$, the double
+annihilator identity gives a character trivial on $C$ and nontrivial
+at $a$. Multiplication by it permutes the terms of the character
+average, forcing that average to vanish. On $C$ the average is one,
+and translation then averages all the surviving entries. Hence
+\begin{equation}\label{eq:twirl}
+ \E U_{\chi,c}X=\frac{\ip{Y}{X}}{|C|}\,Y=:\lambda_X Y .
+\end{equation}
+The sampled maps preserve the norm. Their expectation is an
+orthogonal projection and need not be a local map.
+
+On $b$ copies use independent choices in \eqref{eq:twirl} on
+$(X/\lambda_X)^{\otimes b}$. A sample has mean $Y_b=Y^{\otimes b}$
+and squared norm $F^{-b}\fnorm{Y_b}^2$. For $0<\zeta<1$, take the
+mean $Z_b$ of $M=\lceil\zeta^{-2}F^{-b}\rceil$ independent samples.
+The centered cross terms have expectation zero, so
+\[
+ \frac{\E\fnorm{Z_b-Y_b}^2}{\fnorm{Y_b}^2}=\frac{F^{-b}-1}{M}
+ \le\zeta^2 .
+\]
+Some realization therefore satisfies, simultaneously for every $H$,
+\begin{equation}\label{eq:samples}
+ \fnorm{Y_b-Z_b}\le\zeta\fnorm{Y_b},\qquad
+ H(Z_b)\le bH(X)+\Delta(S)\log M .
+\end{equation}
+The second inequality follows from \eqref{eq:sum} for every realization,
+and $\log M\le b\log(1/F)+\log(\zeta^{-2}+1)$.
+
+Fix $\zeta<1/3$. A strict failure of \eqref{eq:fidelity} would give
+$P_k(Z_b)\le bw-\Omega(b)$. The product code $Y_b$ has price $bw$.
+Consequently $L_b=Y_b-Z_b$ satisfies $P_k(L_b)\le bw+\Delta(S)$ by
+\eqref{eq:sum} for large $b$. The excess in Theorem~\ref{thm:stability}
+is thus at most $\Delta(S)$ independently of the size of the product
+alphabet. With $\beta=0$, the right side of \eqref{eq:twoerror} is
+at most $2\Delta(S)$, whereas
+$\theta\ge1-\log(1+3\zeta)>0$. This contradicts the linear deficit.
+
+\paragraph{One measure.}
+Given finitely many tests $(X_i,Y_i)$, write $w_i$, $F_i$, $\Delta_i$
+for their target prices, fidelities and widths. First use
+\eqref{eq:samples} separately with $\zeta=1/2$ and a common $b$.
+Orthogonal projection onto the line of $Z_{i,b}$ gives
+$F(Z_{i,b},Y_i^{\otimes b})\ge3/4$. For nonnegative integers $m_i$
+of positive sum, apply \eqref{eq:fidelity} to
+$\bigotimes_i Z_{i,b}^{\otimes m_i}$ against the corresponding product
+code on the union of sites. The price is $b\sum_i m_i w_i$ and
+fidelities multiply. The residual penalty is at most
+$\Delta(\bigcup_i S_i)\sum_i m_i\log(4/3)$, independent of $b$.
+Substitute the pointwise bounds \eqref{eq:samples} before taking the
+supremum, divide by $b$ and let $b\to\infty$. This yields
+\begin{equation}\label{eq:separate}
+ \sup_H\sum_i m_i\big[H(X_i)-w_i+\Delta_i\log(1/F_i)\big]\ge0 .
+\end{equation}
+The individual widths occur because sampling preceded the product.
+Homogeneity gives rational weights, and the gathering bound for each
+of the finitely many formats gives continuity in the weights. Thus
+\eqref{eq:separate} holds for all nonnegative real weights.
+
+As in \cite[Corollary~8.4]{atg}, whole-flat systems are compact
+Hausdorff in the pointwise topology. Indeed take the product of the
+compact finite spectra at the prescribed scales and impose the closed
+compatibility and wire equations. The vectors in brackets in
+\eqref{eq:separate} form a compact set with compact convex hull in
+finite dimensions. If that hull missed the nonnegative orthant,
+strict separation would give a linear functional whose supremum
+on the hull is below its infimum on the orthant. Its coefficients
+must be nonnegative for this infimum to be finite, so the infimum
+is zero, contrary to \eqref{eq:separate}. A finite mixture therefore
+works for this list. Probability measures on the compact space are
+weak-$*$ compact and each test imposes a closed condition. The finite
+intersection property gives one measure for all tests. Integration
+preserves monotonicity and product additivity.
+
+Restrict a complex system to real tensors by extension of scalars.
+Real local maps extend to complex ones and the semiring operations
+are preserved, so this gives a real system with the same wire values.
+This restriction is continuous. Pushing the measure forward proves
+the real assertion, also for the supremum since it dominates the
+average.
+
+\paragraph{Sharpness and powers.}
+Use a common label of size $d$ on $S$, a cyclic diagonal code, and
+retain just $s$ of its entries, $1\le s<d$. Inclusion and projection
+identify the result up to mutual restriction with $D_S(s)$. The price
+drops by $\Delta(S)\log(d/s)$ and $F=s/d$, giving equality.
+Finally apply the bound to the product code and use
+$P_k(V)\le mP_k(U)$, or the corresponding inequality for $\avH$.
+This proves \eqref{eq:strong}, including the trivial case of zero
+overlap.
+\end{proof}
+
+On a single site both prices vanish. At positive width the fidelity
+inequality is vacuous for $F=0$. If
+$\fnorm{X-Y}\le\epsilon\fnorm{Y}$ with $\epsilon<1$, projection of
+$Y$ onto the line of $X$ gives $1-F\le\epsilon^2$. Thus the possible
+loss is at most $\Delta(S)\log(1/(1-\epsilon^2))$.
+
+\section{Four parties with the same seven cut ranks}\label{sec:square}
+
+Write $\Phi_{ij}(q)=\sum_{a=1}^q e_a^{(i)}\otimes e_a^{(j)}$ and
+suppress $q$ on the individual wires. Put the parties in cyclic
+order at $(0,0),(1,0),(1,1),(0,1)$. The three matchings below
+are tensors in the same space $(\C^q)^{\otimes4}$.
+\newcommand{\matching}[1]{%
+ \begingroup\setlength{\unitlength}{1pt}%
+ \begin{picture}(68,47)(-16,-6)
+ \put(-8,0){\makebox(0,0){\small $1$}}
+ \put(44,0){\makebox(0,0){\small $2$}}
+ \put(44,36){\makebox(0,0){\small $3$}}
+ \put(-8,36){\makebox(0,0){\small $4$}}
+ \color{linkink}\linethickness{1pt}#1%
+ \put(0,0){\circle*{4}}\put(36,0){\circle*{4}}%
+ \put(36,36){\circle*{4}}\put(0,36){\circle*{4}}%
+ \end{picture}\endgroup}
+\[
+ \begin{array}{c@{\qquad\qquad}c@{\qquad\qquad}c}
+ \matching{\put(0,0){\line(1,0){36}}\put(0,36){\line(1,0){36}}}
+ &\matching{\put(0,0){\line(0,1){36}}\put(36,0){\line(0,1){36}}}
+ &\matching{\put(0,0){\line(1,1){36}}\put(0,36){\line(1,-1){36}}}\\[3pt]
+ A_q=\Phi_{12}\Phi_{34}&
+ B_q=\Phi_{14}\Phi_{23}&
+ C_q^\times=\Phi_{13}\Phi_{24}
+ \end{array}
+\]
+Here products on disjoint pairs are reordered to party order.
+The crossing has no additional party at its intersection.
+
+\subsection{The labelled cuts of the matching sums}\label{sec:pencil}
+
+For $q\ge2$ and $\lambda\in\C$ let
+\begin{equation}\label{eq:XY}
+ X=A_q+\lambda B_q,\qquad Y=C_q^\times+\lambda B_q,\qquad
+ t=|\lambda|^2,\quad u=\operatorname{Re}\lambda,\quad N=1+t+2u/q .
+\end{equation}
+Interchanging parties 2 and 3 exchanges $X$ and $Y$. Distinct matchings
+meet on the $q$ constant tuples and each has squared norm $q^2$.
+Thus both sums have squared norm $q^2N$, where
+$N=1-q^{-2}+|\lambda+q^{-1}|^2>0$. Simultaneous basis signs preserve
+each matching, forcing every one-party Gram matrix to be diagonal.
+Simultaneous permutations equate its diagonal entries. The Gram matrix
+is therefore $qN I_q$ and the normalized marginal is $I_q/q$.
+Every singleton quantum functional of \cite[\S3]{cvz} takes the value
+$q$ on both tensors, since every probability-weighted average of
+one-party entropies attains its upper bound $\log q$ already here.
+
+Let $v=\sum_i e_i\otimes e_i$, $P=vv^{\T}$ and let $J$ flip the two
+factors. In increasing party order within each side, the three
+coefficient patterns are $\one_{\{i=j,k=l\}}$,
+$\one_{\{i=l,j=k\}}$ and $\one_{\{i=k,j=l\}}$ for $A_q,B_q,C_q^\times$.
+All matrices are normal even for complex $\lambda$. The last three
+columns give eigenvalues on $\C v$, its symmetric complement and the
+alternating subspace, with multiplicities for $m_\pm=q(q\pm1)/2$.
+Here $Jv=v$ and $Pv=qv$.
+\begin{equation}\label{eq:pencil}
+ \begin{array}{ccclcc}
+ \toprule
+ &\text{cut}&\text{matrix}&(1)&(m_+-1)&(m_-)\\
+ \midrule
+ X&12\mid34&P+\lambda J&q+\lambda&\lambda&-\lambda\\
+ X&13\mid24&I+\lambda J&1+\lambda&1+\lambda&1-\lambda\\
+ X&14\mid23&I+\lambda P&1+q\lambda&1&1\\
+ \midrule
+ Y&12\mid34&I+\lambda J&1+\lambda&1+\lambda&1-\lambda\\
+ Y&13\mid24&P+\lambda J&q+\lambda&\lambda&-\lambda\\
+ Y&14\mid23&J+\lambda P&1+q\lambda&1&-1\\
+ \bottomrule
+ \end{array}
+\end{equation}
+Squaring the moduli and dividing by $q^2N$ gives the reduced spectra.
+The column swap on $14\mid23$ preserves that spectrum. The two
+exchanged spectra agree precisely when $q=2$ and $u=-1/2$. Indeed if
+$u=0$ only the second row of $X$ is flat among its first two rows.
+Otherwise that row has two distinct squared moduli. Equality then
+requires a multiplicity one in it, so $q=2$ and
+$|1+\lambda|^2=t$. This gives $u=-1/2$ and conversely implies
+$|2+\lambda|^2=|1-\lambda|^2$.
+
+All seven ranks are full for both tensors exactly when
+\begin{equation}\label{eq:poles}
+ \lambda\notin\mathcal E_q:=\{0,1,-1,-q,-1/q\}.
+\end{equation}
+For $X$ the $12\mid34$ rank is one at zero and $q^2-1$ at $-q$.
+At $\lambda=\pm1$ the matrix $I\pm J$ on $13\mid24$ has rank
+$m_\pm<q^2$. For $Y$ these two cuts exchange roles. Finally at
+$-1/q$ both $14\mid23$ ranks are $q^2-1$. All other balanced ranks are $q^2$.
+
+\subsection{A maximum-distance-separable target}
+
+\begin{theorem}[Square code strong converse]\label{thm:square}
+For every odd prime power $q$, index the bases by $\F_q$ and put
+\[
+ \cC_q=\{(a,b,a+b,a+2b):a,b\in\F_q\},\qquad
+ Y_q^{\mds}=T_{\cC_q},\qquad U_q=A_q+2B_q .
+\]
+The two tensors have ranks $(q,q,q,q,q^2,q^2,q^2)$ on the labelled
+nontrivial bipartitions up to complementation, and all their normalized
+one-party marginals are $I_q/q$. For $n\ge1$ and nonzero
+$V\le U_q^{\otimes n}$ of the target format we have, with exponential decay for $q\ge7$,
+\begin{equation}\label{eq:mds}
+ F\big(V,(Y_q^{\mds})^{\otimes n}\big)\le(2q^{1-\sqrt2})^n .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The two-column minors of the generator with columns
+$(1,0),(0,1),(1,1),(1,2)$ are $1,1,2,-1,-1,1$ in lexicographic
+order. All are nonzero in odd characteristic. Thus every two-symbol
+projection is bijective, giving a $[4,2,3]_q$ maximum-distance-separable
+code. Each singleton projection is onto and each triple projection
+is injective. The ranks follow from \eqref{eq:rank}, and the one-party
+spectra are uniform of full rank. The corresponding source assertions
+follow from \eqref{eq:pencil} and the Gram calculation above, as in
+the weight-two source of \cite{xpair}.
+
+For $g=(g_1,g_2)$ put $m=\min(|g_1|,|g_2|)$ and
+$M=\max(|g_1|,|g_2|)$. After translation the ordered projections are
+$0,m,M,m+M$. The range is $|g_1|+|g_2|$, giving $\Delta(S)=2$
+by symmetry and $\E|g_1|=\sqrt{2/\pi}$. The outer gaps carry
+$\log q$ each per unit length and the middle gap carries $2\log q$.
+Thus the inner integral in \eqref{eq:code} is
+\[
+ [m+2(M-m)+m]\log q=2M\log q .
+\]
+The opposite pair has full cut rank too, although no strict linear
+threshold isolates it. Since $2M=|g_1+g_2|+|g_1-g_2|$, we have
+$\E M=2/\sqrt\pi$, so $H_{\cC_q}(x)=2\sqrt2\log q$.
+
+Each side matching costs $2\log q$. The sum rule gives
+$P_2(U_q)\le2\log q+2$. Substitution in \eqref{eq:strong} at equal
+copy numbers proves \eqref{eq:mds}. For $q\ge7$ we have
+$q^{\sqrt2-1}>7^{2/5}>2$ since $49>32$. At $q=3,5$ the bound
+gives no decay, since $\sqrt2-1<3/7$ and $5^3<2^7$.
+\end{proof}
+
+\begin{proposition}[Entropy-dominance barrier for code and direct-sum sources]
+Let the target $Y$ be a subgroup code tensor. Let $U$ be a subgroup
+code tensor, a nonzero weighted disjoint direct sum of such tensors
+on the parties, or a tensor product of these sources. Suppose the
+von Neumann entropy across each cut of the normalized source is at
+least that of the normalized target. Then at every Euclidean placement
+and for every whole-flat system,
+\[
+ H(U)\ge H(Y).
+\]
+In particular the positive target price gap required in
+\eqref{eq:strong} at equal copy numbers is impossible.
+\end{proposition}
+
+\begin{proof}
+For a cut function $s$ vanishing on trivial cuts, let $\Lambda(s)$
+be the first integral in \eqref{eq:code} with $\log r_C$ replaced by $s$.
+The weights are nonnegative and their sum is $\Delta(S)$, by the
+expected projection range. For the cut entropy $s_i$ in bits of a
+normalized code tensor of price $w_i$, equation \eqref{eq:rank} gives
+$\Lambda(s_i)=w_i$.
+
+For a disjoint sum discard zero summands and let $p_i$ be the
+fractions of squared norm, including the weights. On every nontrivial
+cut the blocks are orthogonal on both sides, so its entropy is
+$h(p)+\sum_i p_i s_i$ on that cut. With $\Delta=\Delta(S)>0$,
+\[
+ \Lambda(s_U)=\Delta h(p)+\sum_i p_i w_i
+ \le \Delta\log\Big(\sum_i 2^{w_i/\Delta}\Big)=H(U).
+\]
+The inequality is Jensen's inequality for the logarithm applied to
+$2^{w_i/\Delta}/p_i$. Local rescaling of the nonzero blocks and
+direct-sum additivity of the spectral point give the last equality.
+Coincident sites cause no change since only cuts respecting those
+sites occur. At zero width all values vanish. Products add both
+entropies and values, so $H(U)\ge\Lambda(s_U)\ge\Lambda(s_Y)=H(Y)$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:square} uses a sum in the same local spaces.
+It matches the cut ranks and the one-party marginals. Across
+$13\mid24$ the singular values of $I+2J$ include both $3$ and $1$,
+so the source entropy is strictly less than the target's $2\log q$.
+The proposition concerns the price obstruction alone. It assumes
+no entropy monotonicity for individual postselected branches.
+\end{remark}
+
+\subsection{Which one-body spectra can local filtering produce?}\label{sec:poly}
+
+The labelled entanglement polytope $\mathcal P(W)$ records the ordered
+one-body spectra of unit representatives in the projective local
+orbit closure of $W$ \cite{walter}. We use its convexity. A nonzero
+singular local image belongs to the closure by approximating its maps
+by invertible ones. Thus we can probe a face by forcing some of the
+parties into pure states. The marginals in Section~\ref{sec:pencil}
+give just one common point.
+
+\begin{lemma}[Labelled entanglement polytopes]\label{lem:poly}
+The transposition $(2\,3)$ identifies $\mathcal P(X)$ with
+$\mathcal P(Y)$. With labels fixed they differ for every $q\ge3$
+and every $\lambda\in\C$. For $q=2$ they agree exactly when
+$\lambda\notin\{0,-1\}$.
+\end{lemma}
+
+\begin{proof}
+The relabelling is immediate from \eqref{eq:XY}. Contract sites 2 and 4
+with covectors $a,b$, written as columns. The matrices left on 1 and 3 are
+\[
+ X(a,b)=ab^{\T}+\lambda ba^{\T},\qquad
+ Y(a,b)=(a^{\T}b)I+\lambda ba^{\T}.
+\]
+The first has rank at most two. This holds under invertible filters
+by pulling back the covectors, and in the orbit closure by vanishing
+of the $3$-minors for each fixed pair of covectors. If 2 and 4 are pure,
+the vector factors at both sites and a nonzero contraction recovers
+its two-party factor. Thus the third eigenvalue at site 1 vanishes
+on this face of $\mathcal P(X)$. The same conclusion follows for
+convex mixtures, since purity in ordered coordinates forces purity
+term by term.
+
+For $Y$, taking $a=b=e_1$ gives $I+\lambda E_{11}$ of rank $q$,
+or $q-1$ at $\lambda=-1$. Projecting 2 and 4 to fixed vectors and
+filtering this matrix to equal nonzero singular values gives a point
+outside $\mathcal P(X)$ whenever this rank exceeds two.
+
+For $\lambda=-1$ there is another test. Contract just site 4 of $X$
+by $b\ne0$. The resulting slice at site 2 has annihilator $b$, since
+$X(b,b)=0$. Its site 2 rank is at most $q-1$ after any filters and
+in the closure by the same minor argument. For $b=e_1$ the slice of
+$X$ on $1,2,3$ is
+\[
+ \sum_{i=2}^q (e_i\otimes e_i\otimes e_1-e_1\otimes e_i\otimes e_i).
+\]
+Its site 3 slices have disjoint nonempty supports. Hence the
+corresponding slice of $Y$ has site 2 rank $q$ while 4 is pure.
+This handles $q=3$ and $q=2$ at $-1$. At zero, projecting 2 and 4
+to pure states leaves a product for $X$ and can retain a full pair
+for $Y$, also distinguishing the qubits.
+
+\paragraph{The qubit case.}
+Suppose $q=2$ and $\lambda\ne0,-1$. Let $x_i$ be the smaller
+eigenvalue at site $i$. We claim that $\mathcal P(X)$ in these
+coordinates is given by $0\le x_i\le1/2$ and
+\begin{equation}\label{eq:qubits}
+ x_i\le\sum_{j\ne i}x_j\le1+x_i\qquad(1\le i\le4).
+\end{equation}
+For the first inequality, projecting the other three sites onto their
+dominant eigenvectors has probability at least $1-\sum_{j\ne i}x_j$
+by the union bound and at most $1-x_i$ by Schmidt decomposition.
+
+For the other inequality, first apply the same invertible skew matrix
+at sites 2 and 4, making each wire alternating up to sign. After
+arbitrary invertible local filters, slice at $i$ in its dominant
+eigenvector. Pull its covector back through the filter at $i$.
+On either possible partner the alternating tensor sends this covector
+to the same vector $w\ne0$ up to sign before filtering. At every
+other site choose the zero basis vector along the filtered $w$.
+In a common basis starting with $w$ each untouched alternating
+pair has a $w$ at one end in every term. Thus after filtering
+the dominant slice has at most one excitation among the other sites.
+The orthogonal slice has at most two, since one untouched pair
+remains. Each smaller eigenvalue is bounded by the probability of an
+excitation in its chosen basis. Summing gives at most
+$(1-x_i)+2x_i$, as required. The inequalities persist in the closure.
+
+For $z_i=2x_i$, these inequalities cut out the points of $[0,1]^4$
+at $\ell^1$-distance at least one from every odd binary vertex.
+Only even binary vertices can be extreme. Indeed a single fractional
+coordinate would allow an odd vertex at distance less than one.
+With two or more fractional coordinates, any tight odd vertex agrees
+on all integral coordinates. Two distinct tight vertices must be at
+distance two by parity and the triangle inequality, and equality
+forces them to differ on every fractional coordinate. This is possible
+only for two fractional coordinates, where their two equations are
+dependent. Thus at a fractional point there is a nonzero two-sided
+perturbation preserving all tight constraints.
+
+All eight even vertices occur. Product projection gives zero and the
+original tensor gives the all-ones vertex. To retain an $A_q$ or
+$B_q$ pair, contract its complement with equal basis covectors.
+The two diagonal entries are $1+\lambda$ and respectively $1$ or
+$\lambda$. For a $C_q^\times$ pair use distinct basis covectors to
+obtain off-diagonal entries $1,\lambda$. Each matrix can be filtered
+to a maximally entangled pair. This realizes the six weight-two
+vertices and proves \eqref{eq:qubits} by convexity. Permutation
+invariance of this polytope finishes the proof.
+\end{proof}
+
+\section{Exact and approximate rates for a transposition}\label{sec:rates}
+
+We work over $\C$. For a fixed source $S$ and target $T$ on the same
+parties, take sequences $m,n\to\infty$ and nonzero $W\le S^{\otimes m}$
+in the format of $T^{\otimes n}$. Define three rates as the suprema
+of limits of $n/m$ under the respective conditions
+\[
+ \begin{array}{ll}
+ R_{\ex}& W=T^{\otimes n},\\
+ R_{\van}& F(W,T^{\otimes n})\longrightarrow1,\\
+ R_{\subexp}&-\log F(W,T^{\otimes n})=o(n).
+ \end{array}
+\]
+Include zero as a baseline and put $-\log0=+\infty$.
+A scalar can be removed locally, so minimizing the squared relative
+error over output scalars gives $1-F$. The last criterion allows
+fidelity to tend to zero. With an \emph{exact independent catalyst}
+the restriction becomes
+\begin{equation}\label{eq:cat}
+ W\otimes K\le S^{\otimes m}\otimes K
+\end{equation}
+for an arbitrary nonzero finite tensor $K$ on the parties. Its format
+and entries may depend on $m,n$. The product on the left requires
+independence from the actual output.
+
+For the pair \eqref{eq:XY}, let $q=2^L$, $s=\sqrt2$ and define
+\[
+ p=\frac{1-q^{-2}}{N},\qquad
+ h_0=\lfloor\sqrt L\rfloor,\quad b=2^{h_0},\quad d_0=q/b,\qquad
+ p_C=\frac{1-1/b}{N},\quad p_B=t p_C .
+\]
+Here $p$ is the probability of an orthogonalized crossing in a
+preparation. The probabilities $p_C,p_B$ refer to local tests on the
+target. These are different decompositions of the same vector.
+
+Relabelling a protocol by $(2\,3)$ reverses its direction, including
+the labels of any catalyst. This is a symmetry of the problem and
+requires no swap operation. The two contributions of
+\texttt{xingzhicn} on November 25, 2026 are central here. The first
+\cite{xpair} introduced the weight-two pair, its invariants and the
+half-alphabet bound $U_L$. The follow-up \cite{xnote} proved the
+matching exact limit $1/\sqrt2$ by CAT(0) comparison, Ptolemy's
+inequality and spectral duality. Its exact argument extends to
+nonzero weights. We will need the costs of individual letters and a
+way to make a block of small overlap accurate.
+
+\begin{theorem}[Four-party rates with complex weights]\label{thm:rates}
+For every $\lambda\in\C^\times$ and every integer $L\ge2$, the rates
+for $X\to Y$ and $Y\to X$ agree in each of the three models. At this
+fixed $L$, $R_{\van}=R_{\subexp}=:R_a$, and allowing \eqref{eq:cat}
+leaves all three rates unchanged. For every $\rho>R_a$ there is
+$c>0$ such that $n/m\ge\rho$ implies $F\le2^{-cn}$, also with catalysts.
+
+Put $U_L=(L+1)/(s(L-1))$ and $V_L=(L+1)/\log(q^s-q)$.
+Then
+\begin{align}
+ \frac{L-1}{sL+3/2}
+ &\le R_{\ex}\le\min\{1,U_L,V_L\},\label{eq:exactupper}\\
+ \frac{L-1}{L[1+(s-1)p]+2}
+ &\le R_a\le\min\left\{1,\frac{L+1}{(sp_C+p_B)(L-h_0)}\right\}.
+ \label{eq:vanlower}
+\end{align}
+Additional lower bounds for $R_a$ appear in \eqref{eq:GB} and \eqref{eq:GX}.
+For each fixed nonzero weight, taking copy limits first,
+\begin{equation}\label{eq:rates}
+ \lim_{L\to\infty}R_{\ex}=\frac1s,\qquad
+ \lim_{L\to\infty}R_a=\frac{1+t}{s+t}=:A_* .
+\end{equation}
+For $\rho>A_*$ the exponential bound holds with common $c>0$
+for all sufficiently large $L,n$. The strict gap $R_{\ex}<R_a$
+occurs in both directions with full cut ranks already at
+$(q,\lambda)=(16,32)$ and $(4096,2)$.
+\end{theorem}
+
+\subsection{A fixed-dimension conversion principle}\label{sec:filter}
+
+The distinction between exact and approximate blocks matters even
+when the block error is tiny. If a block has fidelity $1-\delta<1$,
+repeating it $j$ times gives fidelity $(1-\delta)^j$. We use a
+polynomial to suppress the component orthogonal to the entire target
+line, with a cost controlled by the number of product maps in the
+polynomial. Related low-degree approximations to a projector and to
+the Boolean NOR function occur in the channel converses of Beigi and
+Tomamichel \cite[Lemma~3]{beigi} and Kondra et al.\
+\cite[Supplement, Lemma~S3]{kondra}.
+
+\begin{lemma}[Spectral costs and accuracy]\label{lem:cost}
+Suppose $D_{[k]}(2)\le S^{\otimes a}$ for some $a\ge1$, and $T$ has
+a maximally mixed marginal of dimension $d>1$ at a site where $S$
+has dimension $d_S$. For nonzero $W$ put
+\[
+ c_S(W)=\max_{\varphi}\frac{\log\varphi(W)}{\log\varphi(S)},\qquad
+ b_\epsilon=\inf_{\substack{\ell\ge1,\ W\ne0\\
+ F(W,T^{\otimes\ell})\ge 2^{-\epsilon\ell}}}
+                      \frac{c_S(W)}{\ell},\qquad
+ b_*=\lim_{\epsilon\downarrow0}b_\epsilon .
+\]
+The maximum ranges over all ordinary spectral points on the $k$
+parties. The infimum uses the target power's format. With or without
+exact independent catalysts,
+\begin{equation}\label{eq:cost}
+ R_{\ex}=1/c_S(T),\qquad R_{\van}=R_{\subexp}=1/b_* .
+\end{equation}
+For each $\rho>1/b_*$, some $\epsilon>0$ gives
+$F(W,T^{\otimes n})<2^{-\epsilon n}$ whenever \eqref{eq:cat} holds
+and $n/m\ge\rho$.
+\end{lemma}
+
+\begin{proof}
+Every denominator is at least $1/a$, so the maximum exists by
+compactness. For integers $P,Q\ge1$ with $P/Q>c_S(W)$, strict
+comparison \eqref{eq:strict} gives an integer $K_0$ independent of $j$
+such that
+\[
+ W^{\otimes Qj}\le D_{[k]}(K_0)\otimes S^{\otimes Pj}\qquad(j\ge1).
+\]
+The diagonal costs at most $a\lceil\log K_0\rceil$ extra source copies
+in total. Surplus copies can be contracted against product covectors
+and rescaled. Conversely \eqref{eq:cat} implies $c_S(W)\le m$, since
+$\varphi(K)\ge1$ cancels at every point. This proves the exact formula
+by taking $W=T$ and approximating the cost from above.
+
+The numbers $b_\epsilon$ increase as $\epsilon$ decreases and are at
+most $c_S(T)$. On the indicated cut a rank-$r$ vector has squared
+overlap at most $r/d^\ell$ with the normalized target power, by
+projecting the latter onto the former's marginal range. Since cut
+rank is a spectral point and $d_S>1$ by the diagonal hypothesis,
+\[
+ b_\epsilon\ge(\log d-\epsilon)/\log d_S .
+\]
+In particular $b_*>0$, and the approximate rate is at most one
+for equal formats. For $\rho>1/b_*$ choose $\epsilon$ with
+$b_\epsilon>1/\rho$. A protocol with $n/m\ge\rho$ has
+$c_S(W)/n\le m/n\le1/\rho$, forcing the claimed exponential bound
+and $R_{\subexp}\le1/b_*$.
+
+\paragraph{Amplifying the target component.}
+Fix $w>b_*$ and write $\eta=w-b_*$. At any sufficiently small fixed
+$0<\epsilon<1/4$ choose $\ell,W$ feasible in $b_\epsilon$ with
+$c_S(W)/\ell<b_*+\eta/4$. Choose the rational comparison above
+with $P/(Q\ell)<b_*+\eta/2$. For $n=\ell Qj$, the normalized
+$W^{\otimes Qj}$ has target amplitude at least $2^{-\epsilon n/2}$.
+On one target copy let $\Pi$ project orthogonally onto $\C T$.
+The commuting projections in $J_n=\sum_{i=1}^n(I-\Pi)_i$ count
+copies outside that line. Its kernel is precisely $\C T^{\otimes n}$.
+
+Put $b'=\lceil\epsilon n\rceil<n$ for large $n$ and define
+\begin{equation}\label{eq:cheb}
+ \begin{aligned}
+ D&=\left\lceil
+ \frac{\ln 2+b'\ln(\mathrm e n/b')+b'\ln 2}{2\sqrt{b'/n}}
+ \right\rceil,\\
+ f(k)&=\prod_{i=1}^{b'}(1-k/i)\,
+ \frac{T_D((n+b'-2k)/(n-b'))}{T_D((n+b')/(n-b'))}.
+ \end{aligned}
+\end{equation}
+The Chebyshev recurrence $T_0=1$, $T_1(x)=x$,
+$T_{j+1}=2xT_j-T_{j-1}$ gives $T_j(\cos v)=\cos(jv)$ and
+$T_j(\cosh v)=\cosh(jv)$ by the addition formulas.
+We have $f(0)=1$ and $f(k)=0$ for $1\le k\le b'$. For integers
+$b'<k\le n$ the product has magnitude
+$\binom{k-1}{b'}\le(\mathrm e n/b')^{b'}$, using the $b'$th term
+in $(1+b'/n)^n\le\mathrm e^{b'}$. The numerator polynomial has
+magnitude at most one. Writing $x=\sqrt{b'/n}$, the denominator is
+\[
+ \cosh\!\left(D\ln\frac{1+x}{1-x}\right)\ge \tfrac12 \exp(2Dx)
+\]
+since the logarithm has derivative $2/(1-x^2)\ge2$. Thus
+$|f(k)|\le2^{-b'}$ on every positive eigenvalue.
+Applying $f(J_n)$ preserves the target amplitude, and the orthogonal
+norm divided by that amplitude is at most $2^{-\epsilon n/2}$.
+The resulting fidelity tends to one.
+
+\paragraph{Implementing the polynomial.}
+Idempotence reduces each monomial to a subset of at most
+$d'=D+b'$ copies. Expand $I-\Pi$ in product matrix units, of which
+there are $B=(\prod_i\dim\mathcal T_i)^2$ for target spaces
+$\mathcal T_i$. For $v=d'/n\le1/2$ there are at most
+\begin{equation}\label{eq:count}
+ M_n=\sum_{j=0}^{d'}\binom nj B^j
+ \le 2^{n[h_2(v)+v\log B]}
+\end{equation}
+product maps. Indeed $v^j(1-v)^{n-j}\ge2^{-nh_2(v)}$ for $j\le d'$.
+A common label with $M_n$ values realizes their sum. On label $i$
+each party applies its factor of map $i$ and forgets the label,
+placing the scalar coefficient at one party. This is one product
+of local linear maps on the enlarged input. The norms of those maps
+are unrestricted.
+
+By \eqref{eq:cheb}, $\limsup_{n\to\infty}d'/n=
+O(\sqrt\epsilon\ln(1/\epsilon))$ as $\epsilon\downarrow0$.
+Since $B$ and $a$ are fixed, choose $\epsilon$ small enough that
+$a\lceil\log M_n\rceil<\eta n/3$ for large $n$. Including the
+constant comparison overhead, the total cost is then at most $wn$.
+For each large $m$ take the largest multiple of $\ell Q$ at most
+$m/w$ and discard unused inputs. This achieves $1/w$ without a
+catalyst. Letting $w\downarrow b_*$ proves \eqref{eq:cost}.
+\end{proof}
+
+\subsection{Pricing the two matchings}\label{sec:quad}
+
+At a four-party spectral point put $H=\log\varphi$,
+$d_{ij}=H(\Phi_{ij}(2))$ and
+\[
+ a=d_{12}+d_{34},\qquad b_1=d_{14}+d_{23},\qquad
+ c=d_{13}+d_{24},\qquad M=\max(a,b_1).
+\]
+The binary full diagonal has value one. Deleting a longest side
+of the cycle gives a tree, hence $1\le3(a+b_1)/4\le3M/2$.
+The metric quotient embeds in a geodesic CAT(0) space by the inputs
+in Section~\ref{sec:inputs}. We give a direct four-point argument.
+
+\begin{lemma}[Quadrilateral comparison]\label{lem:quad}
+In any CAT(0) space, $c^2\le a^2+b_1^2$ and therefore $c\le sM$.
+\end{lemma}
+
+\begin{proof}
+Write $a_i$ for the cyclic sides, $e=d_{13}$, $f=d_{24}$.
+At fraction $v\in(0,1)$ along $13$ put $z=[1,3]_v$ and
+$\rho=e\sqrt{v(1-v)}$. Triangle comparison gives
+\[
+ \begin{aligned}
+ d(2,z)^2&\le A-\rho^2,& A&=(1-v)a_1^2+va_2^2,\\
+ d(4,z)^2&\le B-\rho^2,& B&=(1-v)a_4^2+va_3^2 .
+ \end{aligned}
+\]
+At $v=1/2$, squaring $f\le d(2,z)+d(4,z)$ gives
+$e^2+f^2\le\sum_i a_i^2$. For general $v$, Cauchy--Schwarz on
+$(\rho,\sqrt{A-\rho^2})$ and $(\sqrt{B-\rho^2},\rho)$ gives
+$\rho f\le\sqrt{AB}$. Thus for $x=(1-v)/v$,
+\[
+ e^2f^2\le a_1^2a_3^2+a_2^2a_4^2+xa_1^2a_4^2+x^{-1}a_2^2a_3^2 .
+\]
+By AM--GM the last two terms have infimum $2a_1a_2a_3a_4$,
+using a limit if a product vanishes. Add twice the resulting
+Ptolemy bound $ef\le a_1a_3+a_2a_4$ to the squared-diagonal bound.
+This proves the assertion without dividing by any distance.
+\end{proof}
+
+\paragraph{Extraction and exact conversion.}
+Put $d=q/2$. Project both ends of one edge of $A_q$ to the first
+half of the alphabet and both ends of the other to the second half.
+This kills $B_q$. Reversing the roles and rescaling by $1/\lambda$
+isolates $B_d$ from another copy of $X$. Similarly $Y$ supplies
+$C_d^\times$. The first two extracted matchings form a connected
+cycle. Equating the two incident labels at every vertex gives
+\begin{equation}\label{eq:extract}
+ D_{[4]}(d)\le A_d\otimes B_d\le X^{\otimes2},\qquad
+ H(X)\ge(L-1)M,\quad H(C_q^\times)=Lc,\quad H(B_q)=Lb_1 .
+\end{equation}
+Thus Lemma~\ref{lem:cost} applies for $L\ge2$. The sum bound gives
+$H(Y)\le sLM+1$. Divide by $H(X)$ and use $1/M\le3/2$ to obtain
+the exact lower bound in \eqref{eq:exactupper}.
+
+For upper bounds return to the unit square and use the flat scale
+$\Delta=2$. Here $H(A_q)=H(B_q)=2L$, $H(C_q^\times)=2sL$.
+Thus $H(X)\le2L+2$ and $H(Y)\ge2s(L-1)$, giving $U_L$.
+A second estimate follows by folding the direct sum as in
+\eqref{eq:sum}, before taking logarithms. For nonzero $W_i$,
+\[
+ 2^{H(\sum_i W_i)/\Delta}\le\sum_i 2^{H(W_i)/\Delta}.
+\]
+Apply this to $C_q^\times=Y-\lambda B_q$. It gives
+$2^{H(Y)/2}\ge q^s-q>1$ for $q\ge4$, proving $V_L$.
+Each comparison holds after pointwise cancellation in \eqref{eq:cat}.
+
+\paragraph{Preparing individual words.}
+An alternative construction explains the cost of the sum. For
+each $D\in\{C_q^\times,B_q\}$ choose positive integers $P_D,Q_D$ with
+\[
+ \gamma_D<P_D/Q_D<\gamma_D+\eta,\qquad
+ \gamma_{C_q^\times}=\frac{sL}{L-1},\quad
+ \gamma_{B_q}=\frac L{L-1}
+\]
+for any fixed $\eta>0$. By \eqref{eq:extract} these ratios exceed
+$c_X(D)$. The comparison in Lemma~\ref{lem:cost} costs one fixed
+diagonal per letter type regardless of the number of repetitions.
+Round each demand up to a multiple of $Q_D$, discard surplus copies
+and permute registers locally. A word of length $n$ with $j$
+crossings therefore costs at most
+\begin{equation}\label{eq:word}
+ \frac{L}{L-1}(sj+n-j)+\eta n+O_{L,\lambda,\eta}(1)
+\end{equation}
+source copies, uniformly in $j$. Pad each construction by contracting
+unused sources to the scalar one. An additional
+$2\lceil n/(L-1)\rceil$ copies supply a common label of size at least
+$2^n$ by \eqref{eq:extract}. Select one word map per label, with
+its coefficient placed at site 1. This produces any desired coherent
+sum at the maximum word cost plus the cost of the label.
+
+\subsection{Preparing the target with complex coefficients}\label{sec:trunc}
+
+For a sum of $n$ independent Bernoulli variables of common mean $p_0$,
+either one-sided deviation by $\epsilon n$ has probability at most
+$\exp(-2n\epsilon^2)$. Indeed the natural log moment generating
+function of one centered variable vanishes to first order at zero,
+and its second derivative is a tilted variance at most $1/4$.
+Thus it is at most $z^2/8$. Multiply the moment bounds and apply
+Markov's inequality at $z=\pm4\epsilon$.
+
+For real $\lambda>0$, expansion of the squared norm of $Y^{\otimes n}$
+gives a probability law on ordered pairs of words. In one position
+the weights for crossing-crossing, crossing-side, side-crossing and
+side-side are
+\[
+ \frac1N(1,\lambda/q,\lambda/q,\lambda^2),\qquad
+ p_+=\frac{1+\lambda/q}{N}.
+\]
+The first word has crossing probability $p_+$. Discard words with more
+than $(p_++\epsilon)n$ crossings. The discarded squared relative norm
+equals the probability that \emph{both} words are discarded, at most
+the first-word upper tail. Applying \eqref{eq:word} with its common
+label and sending both slacks to zero gives
+\begin{equation}\label{eq:plain}
+ R_a\ge G_+:=\frac{L-1}{L[1+(s-1)p_+]+2}.
+\end{equation}
+
+Complex phases preclude this probability interpretation. Orthogonalize
+against the side matching before discarding any terms. Write
+\begin{equation}\label{eq:gs}
+ U=C_q^\times-q^{-1}B_q,\qquad V=(\lambda+q^{-1})B_q,\qquad
+ Y=U+V .
+\end{equation}
+Since $\ip{B_q}{C_q^\times}=q$, we have $U\perp V$, and the squared
+norms in units of $q^2$ are $1-q^{-2}$ and $|\lambda+q^{-1}|^2$.
+Distinct choices of the $U$ positions are orthogonal. Keeping
+at most $J=\min\{n,\lfloor(p+\epsilon)n\rfloor\}$ such positions
+loses squared relative norm exactly
+$\Pr(\Bin(n,p)>J)$. This includes $V=0$, when $p=1$.
+
+Expand the retained terms back into matching words and collect equal
+words. For each specified set of $j\le J$ crossings the coefficient is
+\[
+ \sum_{\ell=j}^{J}\binom{n-j}{\ell-j}(-1/q)^{\ell-j}
+                  (\lambda+1/q)^{n-\ell}.
+\]
+Here zeroth powers are one. There are at most $2^n$ labels and no
+word has more than $J$ crossings. Equation \eqref{eq:word} therefore
+gives the lower bound in \eqref{eq:vanlower}.
+
+\paragraph{Two sharper costs.}
+Put $E(x)=h_2(\min\{x,1/2\})$ for $x\ge0$. There are at most
+$2^{nE(p+\epsilon)}$ retained words by the binomial estimate
+in \eqref{eq:count}. At scale one the price of their sum $W_n$ obeys
+\[
+ H(W_n)\le nLM[1+(s-1)(p+\epsilon)]+nE(p+\epsilon).
+\]
+Divide by $nH(X)$ and use $1/M\le3/2$. For every positive tolerance
+in Lemma~\ref{lem:cost}, all sufficiently long truncations are feasible
+since their fidelity tends to one. Letting the cutoff slack decrease
+to zero gives
+\begin{equation}\label{eq:GB}
+ R_a\ge G_B:=\frac{L-1}{L[1+(s-1)p]+\tfrac32 E(p)} .
+\end{equation}
+The filter justifies charging the spectral cost of the entire block
+even though the block is approximate.
+
+When $|\lambda|$ is large the source itself can do most of the work.
+Set
+\[
+ \beta=\frac{\ip X Y}{\fnorm X^2}
+       =\frac{t+(1+2u)/q}{N},\qquad Z=Y-\beta X,\qquad z=1-|\beta|^2 .
+\]
+Since $\fnorm X=\fnorm Y$, the orthogonal residual has squared
+relative norm $z$. Keep at most $(z+\epsilon)n$ residuals in the
+expansion of $(\beta X+Z)^{\otimes n}$. Each unchanged $X$ costs
+$H(X)$, and $H(Z)\le sLM+\log 3$ by its three matching terms.
+The upper bound $(sLM+\log 3)/((L-1)M)$ on the relative cost of a
+residual exceeds one. Paying $nE(z+\epsilon)$ for its possible
+positions and arguing as above gives
+\begin{equation}\label{eq:GX}
+ R_a\ge G_X:=
+ \left[1+\left(\frac{sL}{L-1}-1\right)z+
+       \frac{3}{2(L-1)}\big(E(z)+z\log 3\big)\right]^{-1}.
+\end{equation}
+Zero terms can be omitted. At fixed $L$ this lower bound tends to one
+as $|\lambda|\to\infty$.
+
+\subsection{A converse by orthogonal local projections}\label{sec:bins}
+
+The half-alphabet projection onto a crossing keeps only $1/(4N)$ of
+the squared target norm. Its tensor power can be deleted at negligible
+relative error. To retain most of the norm, partition each alphabet
+identically into $b$ bins of size $d_0$ and project onto bin tuples.
+For distinct bins $i,j$ keep the following boxes whole.
+\[
+ \begin{array}{ccc}
+ \toprule
+ \text{bin tuple}&\text{projected target}&\text{squared norm per box}\\
+ \midrule
+ (i,j,i,j)& C_{d_0}^\times & d_0^2\\
+ (i,j,j,i)& \lambda B_{d_0} & t d_0^2\\
+ \bottomrule
+ \end{array}
+\]
+Refine every other tuple to individual product basis vectors,
+including the all-equal-bin blocks where the matchings interfere.
+This partitions the full basis, including outcomes of zero target
+mass. Each projection is local. We use their sum only to decompose
+the inner product. There are $b(b-1)$ boxes of each displayed type,
+so their total masses are respectively $p_C$ and $p_B$.
+All interference lies in the remaining mass $1-p_C-p_B$.
+
+Let $v,y$ denote the unit actual and target vectors, and
+$v_\omega,y_\omega$ their projections in the product resolution
+on $n$ copies. If both projections are nonzero, let $j,l$ count
+the crossing and side boxes. Identifying bin subspaces locally and
+removing the fixed basis factors preserves norms and overlap.
+The projected target is proportional to a product of wires with
+square price $2(sj+l)\log d_0$. At every flat, cancellation of
+any catalyst in \eqref{eq:cat} precedes the projection estimate
+$H(v_\omega)\le H(v)\le mH(X)\le m(2L+2)$. Take the supremum only
+now. Theorem~\ref{thm:fidelity}, or the shared-label case
+\cite[Theorem~8.3]{atg}, gives
+\begin{equation}\label{eq:branch}
+ F(v_\omega,y_\omega)\le 2^{m(L+1)-(sj+l)(L-h_0)} .
+\end{equation}
+The estimate is trivial when no wire survives. Zero vectors contribute
+nothing to the inner product.
+
+Put $A_L=(sp_C+p_B)(L-h_0)$. For $n/m\ge\rho>(L+1)/A_L$, choose
+$\delta>0$ with
+\[
+ \gamma=A_L-(s+1)\delta(L-h_0)-(L+1)/\rho>0 .
+\]
+On the set $\mathcal G$ where $j/n\ge p_C-\delta$ and
+$l/n\ge p_B-\delta$, the bound in \eqref{eq:branch} is at most
+$2^{-\gamma n}$. Under the target law the two counts are marginally
+binomial by independence across copies. The complement has mass at
+most $2\exp(-2n\delta^2)$. Orthogonality and Cauchy--Schwarz give
+\begin{equation}\label{eq:amplitude}
+ \begin{aligned}
+ |\ip{v}{y}|
+ &\le 2^{-\gamma n/2}\sum_{\omega\in\mathcal G}
+         \|v_\omega\|\|y_\omega\|+
+         \sum_{\omega\notin\mathcal G}\|v_\omega\|\|y_\omega\|\\
+ &\le 2^{-\gamma n/2}+\sqrt2\,\exp(-n\delta^2).
+ \end{aligned}
+\end{equation}
+There is no factor counting branches and no assumption on the actual
+output distribution. Squaring proves the upper bound in
+\eqref{eq:vanlower}.
+
+\paragraph{Quantitative convergence.}
+Since $2|u|\le1+t$, we have $|N/(1+t)-1|\le1/q$ and
+$|p-1/(1+t)|\le(1/q+1/q^2)/(1-1/q)\le2/q$ for $q\ge4$.
+Subtraction in \eqref{eq:exactupper}--\eqref{eq:vanlower}, using
+$1+(s-1)p\ge1$, yields
+\begin{equation}\label{eq:errors}
+ \begin{aligned}
+ \frac1s-\frac{s+2}{s^2 L}&\le R_{\ex}\le
+       \frac1s+\frac{2}{s(L-1)},\\
+ A_*-\frac3L-\frac{2(s-1)}q&\le R_a\le
+ A_*\frac{(1+1/L)(1+1/q)}{(1-1/b)(1-h_0/L)} .
+ \end{aligned}
+\end{equation}
+For $L\ge4$, $x=1/\sqrt L\le1/2$, $1/b\le x$ and $h_0/L\le x$.
+The upper factor is at most $(1+x)^2/(1-x)^2\le1+16x$.
+This proves \eqref{eq:rates}. For $\rho>A_*$ choose $\delta$ with
+$(s+1)\delta<(1/A_*-1/\rho)/2$. Then $\gamma/L$ stays bounded
+away from zero for large $L$ and \eqref{eq:amplitude} is uniform.
+The limiting gap is $(s-1)t/[s(s+t)]>0$.
+
+\subsection{Finite alphabets}\label{sec:finite}
+
+For positive weights compare $U_L$ with $G_+$, or $V_L$ with
+$G=\max\{G_B,G_X\}$. Table~\ref{tab:four} records the first strict
+success of each pair of bounds for $L\ge2$. The thresholds concern
+these tests alone. At the two highlighted parameters the inequalities
+are
+\begin{align*}
+ (L,\lambda)=(4,32):\quad
+ &R_{\ex}\le V_4<0.979137067<0.987501447<G_X\le R_a,\\
+ (L,\lambda)=(12,2):\quad
+ &R_{\ex}\le V_{12}<0.768149025<0.781433520<G_B\le R_a .
+\end{align*}
+Both have full ranks by \eqref{eq:poles}. The row $\lambda=1$ also
+gives a rate gap, with a deficient cut moving under transposition.
+
+\begin{table}[htbp]
+\centering
+\caption{Four-party bounds. An integer $a$ in a bound column denotes
+the outward interval $[a,a+1]\,10^{-9}$. Each $L$ belongs to the two
+columns immediately to its right.}\label{tab:four}
+\small
+\begin{tabular}{@{}crrr@{\hspace{2em}}rrr@{}}
+\toprule
+&\multicolumn{3}{c}{Half-alphabet comparison}
+&\multicolumn{3}{c}{Sharper comparison}\\
+\cmidrule(r){2-4}\cmidrule(l){5-7}
+$\lambda$&$L$&$U_L$&$G_+$&$L$&$V_L$&$G$\\
+\midrule
+$1/2$ & 75 & 726217775 & 726538593 & 52 & 720704993 & 721038796 \\
+$1$ & 30 & 755872766 & 758899997 & 21 & 740865268 & 744900032 \\
+$2$ & 18 & 790295814 & 791022337 & 12 & 768149024 & 781433520 \\
+$3$ & 16 & 801387685 & 803739382 & 9 & 792725218 & 794021866 \\
+$4$ & 16 & 801387685 & 815666493 & 8 & 806394585 & 821056722 \\
+$8$ & 15 & 808122035 & 818923671 & 5 & 898343138 & 899534437 \\
+$16$ & 15 & 808122035 & 822359358 & 5 & 898343138 & 967030297 \\
+$32$ & 15 & 808122035 & 823235585 & 4 & 979137066 & 987501447 \\
+$64$ & 15 & 808122035 & 823455810 & 4 & 979137066 & 996383439 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the original weight-two comparison at $L=18$ let
+$P=q+2$, $T=5q+4$, so $p_+=P/T$. Clearing denominators gives
+$U_L<G_+$ exactly when $s u_0>v_0$, where
+\[
+ \begin{aligned}
+ u_0&=(L-1)^2T-L(L+1)P=289145304,\\
+ v_0&=(L+1)[L(T-P)+2T]=408421188,\\
+ 2u_0^2-v_0^2&=402146843173488>0 .
+ \end{aligned}
+\]
+More generally the first test needs $s(L-1)^2>(L+1)(L+2)$,
+impossible through $L=14$. The second needs $V_L<1$, equivalent
+to $(s-1)L>\log 3$, impossible through $L=3$. The interval method
+is given in Section~\ref{sec:checks}. This completes the proof of
+Theorem~\ref{thm:rates}.
+
+At $\lambda=0$ the source is a product across
+$12\mid34$ and the target is maximally entangled of rank $q^2$
+there. Even with cancellation of a catalyst the fidelity is at most
+$q^{-2n}$, so all three rates vanish. At $q=2,\lambda=-1$, the cut
+$13\mid24$ likewise has source rank one and entangled target, giving
+an exponential bound by the largest squared Schmidt coefficient.
+
+\section{Full cut ranks in every order by splitting a register}\label{sec:split}
+
+A new party holding a copy of an old index creates a relation visible
+across a cut containing both copies. Instead, give the new party
+some of the original bits and remove them from the original site.
+This preserves the underlying vector but restricts the maps available
+for preparation. We account for these new restrictions explicitly.
+
+Fix integers $k\ge4$, $h\ge1$ and let $S_0=(k-4)h<L$. Identify
+the alphabet of party 1 with binary strings of length $L$ and split
+each basis vector into the basis vectors of its consecutive substrings
+of lengths
+\[
+ \underbrace{L-S_0}_{\text{party }1},\quad
+ \underbrace{h,\ldots,h}_{\text{parties }5,\ldots,k}.
+\]
+Parties $2,3,4$ retain their $L$ bits, so local dimensions may differ. Use primes for the resulting
+$k$-party tensors $X',Y',A',B',C'$, with $C'$ the split crossing.
+In each matching the old wire $1j$ becomes an $(L-S_0)$-bit wire
+from 1 to $j$ and an independent $h$-bit wire from each additional
+party to $j$, by the same substring identification at $j$.
+
+\begin{theorem}[Bidirectional separation in every order]\label{thm:split}
+For every $k\ge4$, if $\lambda\notin\mathcal E_q$ then $X',Y'$ have
+the maximum possible rank across every nontrivial cut and maximally
+mixed one-party marginals. For any $\lambda\in\C^\times$ and
+$L>2(k-4)h+1$, the rates agree in both directions,
+$R_{\van}=R_{\subexp}=R_a$, and all three rates are invariant under
+\eqref{eq:cat}. The fixed-format exponential converse above $R_a$
+holds. For fixed $k,\lambda$, the limits \eqref{eq:rates} hold with
+$h=\lfloor\sqrt L\rfloor$ or with any constant integer
+$h\ge(1+t)/(s-1)$.
+
+In particular for $\lambda=2$, $h=2$, $L=100(k-3)$ the ranks are
+full and in both directions
+\begin{equation}\label{eq:allfinite}
+ R_{\ex}\le\frac{101}{99\sqrt2}<\frac8{11}\le R_a .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose the side of any cut containing at most one of $2,3,4$.
+It holds some $j$ bits of the old party 1 and $e\in\{0,1\}$ other
+original sites. Its marginal is a partial trace of the old marginal
+on 1 alone or on 1 and that site. Under \eqref{eq:poles} the old
+marginal is positive definite by full row rank. Partial trace preserves
+positive definiteness, as its quadratic form sums positive quadratic
+forms over a basis of the discarded factor. Thus the rank is
+$2^j q^e$, the smaller dimension since it is at most $q^2$ and the
+total dimension is $q^4$. This exceeds one on every nontrivial cut.
+Tracing down $I_q/q$ gives each new one-party marginal. Conversely
+any deficient old balanced cut persists by putting the split registers
+back on the same side.
+
+The transposition $(2\,3)$ still exchanges the states. Regrouping the
+pieces of 1 takes any protocol to a four-party protocol with unchanged
+overlap and catalyst return. This gives all the upper bounds of
+Theorem~\ref{thm:rates}. For the lower bounds set
+$D=L-2S_0-1>0$. Perform the half-alphabet extractions by fixing the
+leading bit at each of $1,2,3,4$, leaving the extra registers untouched.
+The main wire from 1 and the other original pair each lose one bit.
+All extra wires keep their $h$ bits. The union of the two extracted
+matchings is connected with at least one bit on each edge. Restrict
+each edge to a bit and equate incident bits. Hence
+$D_{[k]}(2)\le(X')^{\otimes2}$, giving the fixed-format assertions
+from Lemma~\ref{lem:cost}.
+
+At any scale-one spectral point on the $k$ sites, use $a,b_1,c,M$
+from Section~\ref{sec:quad} on the first four sites alone. They
+may now all vanish. To account for the other sites put
+$T=h\sum_{i=5}^k d_{i1}$. The first extraction has price
+\begin{align*}
+ (L-S_0-1)d_{12}+(L-1)d_{34}+h\sum_{i=5}^k d_{i2}
+ &\ge (L-1)a-2S_0d_{12}+T\\
+ &\ge Da+T
+\end{align*}
+by the triangle inequality. The other extraction similarly gives
+$Db_1+T$. In the target use $d_{ij}\le d_{i1}+d_{1j}$
+and Lemma~\ref{lem:quad}. Attaching each additional site to 1 in
+the three-edge tree gives the last estimate below.
+\begin{equation}\label{eq:splitprice}
+ \begin{aligned}
+ H(X')&\ge DM+T,& H(C')&\le sLM+T,\\
+ H(B')&\le LM+T,& 1&\le\tfrac32 M+T/h .
+ \end{aligned}
+\end{equation}
+In particular $DM+T>0$ even on the coordinate axes.
+
+Splitting preserves inner products. The orthogonal truncation of
+Section~\ref{sec:trunc} therefore uses the same $p$. Its expanded
+words cost at most $n(L[1+(s-1)(p+\epsilon)]M+T)$ each.
+Charge the log count $nE(p+\epsilon)$ using the last inequality of
+\eqref{eq:splitprice}. Divide by $n(DM+T)$ and bound the ratio of
+linear forms by the larger coefficient ratio. Apply \eqref{eq:cost}
+and let $\epsilon\downarrow0$. Using all words at cost one bit per
+position for exact output gives the first of the two bounds
+\begin{equation}\label{eq:splitbounds}
+ \begin{aligned}
+ R_{\ex}^{-1}&\le\max\left\{\frac{sL+3/2}{D},\,1+1/h\right\},\\
+ R_a^{-1}&\le\max\left\{
+ \frac{L[1+(s-1)p]+\tfrac32 E(p)}{D},\,1+E(p)/h\right\}.
+ \end{aligned}
+\end{equation}
+For $k=4$ omit the second argument of each maximum. The preparation
+uses only the spectrum and restrictions of the separated parties.
+
+With $h=\lfloor\sqrt L\rfloor$, $D/L\to1$ and $1/h\to0$.
+The first ratios tend respectively to $s$ and $1/A_*$ since
+$p\to1/(1+t)$. For constant $h\ge(1+t)/(s-1)$, the second
+ratios are bounded by $1+1/h\le1/A_*\le s$. The regrouped upper
+bounds now give both limits.
+
+Finally at the parameters of \eqref{eq:allfinite} we have
+$p<1/5$, $D\ge0.96L$ and
+$E(p)\le h_2(1/5)=\log5-8/5<3/4$ since $5^{20}<2^{47}$.
+The first approximate ratio is at most
+$(1+(s-1)/5+0.015)/0.96<11/8$, and the second at most $11/8$.
+The decreasing bound $U_L$ gives the other half of
+\eqref{eq:allfinite}, with the strict comparison by squaring.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Split registers with $\lambda=2$, $h=2$. For each $k$ this
+is the first $L>2(k-4)h+1$ at which $V_L$ lies below the reciprocal
+of the second maximum in \eqref{eq:splitbounds}. Intervals are in
+units of $10^{-9}$.}\label{tab:split}
+\small
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$k$&$L$&Upper bound on $R_{\ex}$&Lower bound on $R_a$\\
+\midrule
+5 & 28 & $[732369203,732369204]$ & $[732426040,732426041]$ \\
+6 & 46 & $[722478697,722478698]$ & $[727006119,727006120]$ \\
+7 & 63 & $[718330698,718330699]$ & $[721480076,721480077]$ \\
+8 & 80 & $[715945615,715945616]$ & $[718273605,718273606]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Antipodes on an even cycle}\label{sec:circle}
+
+The splitting construction preserves the geometry of the original
+problem in the limit. We now ask what replaces the square constant
+when there are genuinely more edges. On $2r$ cyclically ordered sites,
+$r\ge2$, take the odd-starting and even-starting edges as matchings
+$A,B$ respectively and join $i$ to $i+r$ for $1\le i\le r$ in $C$.
+We also use $A,B,C$ for their wire products of alphabet $q=2^L$.
+For points in a metric space write $a,b_1,c$ for the sums of distances
+on these three matchings and $M=\max(a,b_1)$.
+
+\begin{theorem}[Antipodal comparison and forward rates]\label{thm:cycle}
+The sharp constant in $c\le\kappa_{2r}M$ for CAT(0) spaces, and
+also for wire distances of ordinary spectral points, is
+\begin{equation}\label{eq:kappa}
+ \kappa_{2r}=
+ \begin{cases}
+ r & r\ \text{odd},\\
+ \sqrt{(r-1)^2+1} & r\ \text{even}.
+ \end{cases}
+\end{equation}
+For $r\ge3$ it strictly exceeds the regular polygon ratio
+$\csc(\pi/(2r))$. For every fixed $\lambda\in\C^\times$ consider
+the forward conversion $A+\lambda B\to C+\lambda B$.
+At every $L\ge3$ the two approximate rates agree, all three rates
+are invariant under \eqref{eq:cat} and fidelity decays exponentially
+above $R_a$. Taking copy limits before $L\to\infty$ gives
+\begin{equation}\label{eq:cyclic}
+ \lim_{L\to\infty}R_{\ex}=\frac1{\kappa_{2r}},\qquad
+ \lim_{L\to\infty}R_a=\frac{1+t}{\kappa_{2r}+t}.
+\end{equation}
+For $r\ge3$ the source has deficient rank across a contiguous half.
+\end{theorem}
+
+\subsection{Planar comparison of the entire boundary}\label{sec:major}
+
+To optimize the antipodal sum we need a single planar comparison
+preserving all side lengths at once. The induction below follows the
+polygon argument for Reshetnyak majorization in \cite[\S9]{akp}.
+We prove the special gluing step as well, starting from triangle
+comparison.
+
+For a point at fraction $v$ of a geodesic, comparison gives
+\begin{equation}\label{eq:cn}
+ d(p,[x,y]_v)^2\le(1-v)d(p,x)^2+v d(p,y)^2-v(1-v)d(x,y)^2 .
+\end{equation}
+Conversely this implies full triangle comparison. For points on two
+sides issuing from a common vertex, apply \eqref{eq:cn} from the
+first point to the second side. Bound the distance from the first
+point to the far endpoint of that side by another application.
+The distance to the common vertex is exact, and both formulas are
+equalities in the Euclidean comparison triangle.
+
+\begin{lemma}[Gluing two planar polygons]\label{lem:glue}
+Let two convex planar polygons with interior lie on opposite sides of
+a line and have a common marked side $I$. Identify exactly $I$, keeping
+any collinear extensions separate. The intrinsic length metric on
+the glued space is CAT(0).
+\end{lemma}
+
+\begin{proof}
+Distances within either piece are Euclidean. For points $x,y$ in
+different pieces the distance is
+\[
+ \min_{z\in I}(|x-z|+|z-y|).
+\]
+Indeed every path crosses $I$ and straight pieces attain the minimum.
+This gives the straight segment when it meets $I$, and otherwise
+a path via a minimizing endpoint, by convexity along the line.
+Collinear ties on $I$ trace the same geodesic. Equality in the
+Euclidean triangle inequality on either side shows that these
+descriptions cover the geodesics, including portions on $I$.
+
+For fixed $p$ and a unit-speed geodesic $y(z)$ we show convexity
+of $d(p,y(z))^2-z^2$. The chord inequality then gives \eqref{eq:cn}.
+
+\paragraph{Within one piece.}
+On a straight portion in the piece containing $p$ the function is
+affine. In the other piece the squared distance is either direct
+or of the form
+\[
+ (|p-e|+|y(z)-e|)^2
+\]
+for a fixed endpoint $e$ of $I$. Subtracting $z^2$ in the latter case
+leaves an affine function plus a nonnegative multiple of a norm.
+For $p$ off the seam line, the direct region is the cone beyond $I$
+bounded by the rays from $p$ through its endpoints. Outside the cone
+the respective endpoint formulas apply. Along a transition ray the
+first derivatives agree by collinearity away from $e$. A straight
+portion hitting $e$ at an interior parameter must lie on the seam
+line. Approaching $e$ from the outer half-line the distance derivative
+is $-1$, and the direct distance on $I$ is 1-Lipschitz, so the
+derivative can only jump upwards. Reverse the parametrization if
+necessary. For $p\in I$ the formula is direct everywhere. For $p$
+on the seam line beyond $I$, the nearer endpoint $e$ minimizes
+throughout the opposite piece, by $|p-z'|=|p-e|+|e-z'|$ for $z'\in I$
+and the triangle inequality. This proves convexity on each portion.
+
+\paragraph{At a crossing.}
+At a straight crossing the Euclidean squared distance minus $z^2$
+is an affine lower bound attaining equality there. This supporting
+line orders the two one-sided derivatives. At a bend through an
+endpoint $e$, let $\theta,\varphi\in[0,\pi]$ be the angles from
+the inward seam ray to the incoming and outgoing rays pointing
+away from $e$ in their respective pieces. Minimizing at $e$ means
+$-\cos\theta-\cos\varphi\ge0$, equivalently
+$\theta+\varphi\ge\pi$, by the one-sided derivative along $I$.
+Convexity in the seam coordinate also makes this condition sufficient.
+
+If $p=e$ the assertion is immediate. Otherwise reverse the path if
+needed so $p$ is in the incoming piece, at angle $\alpha$ to the seam
+ray measured from $e$. The incoming distance derivative is
+$\cos(\theta-\alpha)$. For $\alpha+\varphi\ge\pi$ the outgoing
+path from $p$ via $e$ minimizes and the outgoing derivative is one.
+For $\alpha+\varphi<\pi$ the Euclidean lower bound, exact at $e$,
+gives outgoing derivative at least $-\cos(\alpha+\varphi)$.
+Since $\theta-\alpha\ge\pi-(\alpha+\varphi)>0$, this is at least
+the incoming derivative. Squaring multiplies both by $2d(p,e)>0$
+and subtracting $z^2$ preserves their order. This covers tangencies
+as well and proves convexity along the whole path.
+\end{proof}
+
+\begin{lemma}[Boundary majorization]\label{lem:boundary}
+Every closed geodesic polygon of $n\ge3$ sides in a CAT(0) space
+admits a convex planar polygon of the same successive side lengths
+whose distances between corresponding boundary points dominate the
+original distances. Points correspond by edge and fraction along it.
+Straight angles, repeated vertices and a segment traversed out and
+back are allowed.
+\end{lemma}
+
+\begin{proof}
+Triangles follow from comparison. In each induction step it suffices
+to work in general position. Append to the vertices small planar
+coordinates $z_1,\ldots,z_n$ of norm less than $\epsilon$, using the
+product squared metric. Inequalities \eqref{eq:cn} add along the
+coordinate geodesics. Choose no three appended points collinear.
+Every triple of augmented vertices then has strict triangle
+inequalities, by strictness in the planar component followed by
+the triangle inequality for the two component lengths.
+
+We may also require that no signed sum of the side lengths of the
+closed polygon on the first $n-1$ augmented vertices vanish. Indeed,
+fix all appended coordinates except $z_1$. For any choice of signs
+the gradient in $z_1$ of this sum is
+\[
+ \pm\frac{z_1-z_2}{\widetilde d_{12}}
+ \ \pm\frac{z_1-z_{n-1}}{\widetilde d_{1,n-1}},
+\]
+where $\widetilde d$ denotes augmented distances. The two vectors
+are independent. Thus each of the finitely many zero sets is closed
+with empty interior in the allowed open set. Avoiding them ensures
+that no planar realization of those side lengths is collinear.
+
+After translating the first planar comparison vertex to zero and
+orienting consistently, all vertices are bounded by the perimeter.
+Pass to a convergent subsequence as $\epsilon\downarrow0$. The edge
+directions make one nondecreasing turn, so the limit is weakly convex
+or collinear with the two directions grouped cyclically, ignoring
+zero sides. Lengths and all boundary comparisons pass to the limit.
+
+Close the first $n-1$ vertices by the side $I$ from vertex $n-1$
+to vertex 1 and majorize by induction. Glue the comparison triangle
+for the last vertex across $I$. Both pieces have nonempty interior by the
+signed-sum condition and strict triangle inequalities, respectively. Thus Lemma~\ref{lem:glue} applies.
+
+For points on opposite pieces the original distance is at most
+the sum of the planar distances through any point of $I$, by matching
+the fraction along the seam in the two comparisons. Hence it is at
+most intrinsic distance. On a single piece the assertion is already
+known. If both end angles at the seam are at most $\pi$, the union
+is convex. Indeed, deleting the opposite seam edges from the two
+oriented perimeters gives nonnegative turns summing to $2\pi$.
+Relative to any oriented edge the subsequent normal increments
+first have nonnegative sign and then nonpositive sign. They sum
+to zero, so the chain stays in the left closed half-plane of each
+edge.
+
+If an end angle exceeds $\pi$, the two incident boundary sides
+form a geodesic by the endpoint test in Lemma~\ref{lem:glue}.
+Merge them into one side. The resulting $(n-1)$-gon is in the
+CAT(0) glued space. Apply induction there, then reinsert the marked
+point at its original fraction along the merged side. The new
+boundary distances dominate the intrinsic ones and hence the
+original distances.
+\end{proof}
+
+\subsection{The sharp antipodal ratio}
+
+Lemma~\ref{lem:boundary} preserves $a,b_1$ and can only increase
+$c$. Thus take planar vertices $x_i$. If $M=0$ all vertices
+coincide. Otherwise scale to $M=1$.
+
+For odd $r$ each antipodal distance is at most half the perimeter,
+hence at most one. Place $r$ consecutive vertices at one endpoint
+of a unit segment and the other $r$ at the other endpoint. The two
+nonzero edges have opposite parity, so $a=b_1=1$ and $c=r$.
+
+For even $r$, write
+\[
+ u_i=x_{i+r}-x_i\quad(1\le i\le r),\qquad
+ u_{r+1}=-u_1,\qquad v_i=u_{i+1}-u_i .
+\]
+Opposite edges have the same parity. The triangle inequality and
+telescoping therefore give
+\[
+ \sum_{i\ \mathrm{odd}}|v_i|\le a,\qquad
+ \sum_{i\ \mathrm{even}}|v_i|\le b_1,\qquad
+ u_i=-\tfrac12\sum_{j=1}^r v_j+\sum_{j<i}v_j .
+\]
+The sum $\sum_i|u_i|$ is convex in the increments. Each parity
+list of total norm at most one is a convex combination of lists
+supported on a single index with a unit vector there. Give each
+nonzero direction its length as weight, and represent any leftover
+weight by two opposite units at one index. Taking the product of
+the two distributions, it suffices to consider one odd and one even
+increment, with unit values $v,w$ at indices $\ell$ steps apart.
+Then
+\begin{align*}
+ \sum_i|u_i|
+ &=\tfrac12(r-\ell)|v+w|+\tfrac12\ell|v-w|\\
+ &\le\sqrt{(r-\ell)^2+\ell^2}\le\sqrt{(r-1)^2+1}.
+\end{align*}
+The first inequality uses Cauchy--Schwarz and the parallelogram
+identity. The second follows from $(\ell-1)(r-1-\ell)\ge0$.
+
+For equality put $K=\sqrt{(r-1)^2+1}$. Set $x_i=-u_i/2$ and
+$x_{i+r}=u_i/2$ for $1\le i\le r$, with
+\begin{equation}\label{eq:rhombus}
+ u_1=((r-1)/K,0),\quad u_2=(0,1/K),\quad
+ u_i=-u_1\ (3\le i\le r).
+\end{equation}
+There are four nonzero sides, two of each parity, all of length
+$1/2$. The four positions form a rhombus with diagonal ratio
+$(r-1):1$, a square when $r=2$. The long diagonal occurs $r-1$
+times and the short one once, giving $c=((r-1)^2+1)/K=K$.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(388,77)
+ \put(32,36){\color{linkink}\linethickness{1pt}\line(1,0){102}}
+ \put(32,36){\circle*{4}}\put(134,36){\circle*{4}}
+ \put(32,49){\makebox(0,0){\small $1,2,3$}}
+ \put(134,49){\makebox(0,0){\small $4,5,6$}}
+ \put(83,4){\makebox(0,0){\small $r=3,\quad c=3$}}
+ \put(281,41){\color{linkink}\linethickness{1pt}
+   \put(-57,0){\line(3,1){57}}\put(-57,0){\line(3,-1){57}}
+   \put(57,0){\line(-3,1){57}}\put(57,0){\line(-3,-1){57}}}
+ \put(224,41){\circle*{4}}\put(338,41){\circle*{4}}
+ \put(281,60){\circle*{4}}\put(281,22){\circle*{4}}
+ \put(219,41){\makebox(0,0)[r]{\small $7,8,1$}}
+ \put(343,41){\makebox(0,0)[l]{\small $3,4,5$}}
+ \put(281,70){\makebox(0,0){\small $6$}}
+ \put(290,19){\makebox(0,0){\small $2$}}
+ \put(281,4){\makebox(0,0){\small $r=4,\quad c=\sqrt{10}$}}
+\end{picture}
+\end{center}
+
+Both extremizers have width one, the segment length or the
+half-perimeter of the rhombus by \eqref{eq:width}. For the latter,
+the projection range is half the total absolute projected edge length
+around the convex boundary. Taking Gaussian expectations gives the
+half-perimeter. Hence a whole-plane system gives a scale-one point
+on the distinct positions. Group coincident parties to pull it back
+to the original labels. Restrictions stay local, products are
+preserved, and grouping a disjoint sum adds only unused mixed
+blocks, removable by projection and restorable by inclusion.
+This proves sharpness for spectral points as well.
+
+For the regular $2r$-gon of circumradius one, the sides have length
+$2\sin(\pi/(2r))$ and the antipodes length two. For odd $r\ge3$
+strict concavity gives $\sin(\pi/(2r))>1/r$. For even $r\ge4$ the
+chord on $[0,\pi/4]$ gives $\sin(\pi/(2r))\ge\sqrt2/r$ and
+$r/\sqrt2<\sqrt{(r-1)^2+1}$ since $(r-2)^2>0$.
+
+\subsection{Conversion along the cycle}
+
+\begin{proof}[Proof of the rate and rank assertions of Theorem~\ref{thm:cycle}]
+Put $K=\kappa_{2r}$, $X=A+\lambda B$, $Y=C+\lambda B$.
+At any scale-one point a tree in $A\cup B$ gives
+$1\le a+b_1\le2M$. We first isolate either term in the source or
+target. Contract the desired edges combinatorially into $r$ vertices.
+The other matching becomes a loopless multigraph of maximum degree
+two, since the matchings have no common edge. Color greedily with
+three colors. Assign each color a disjoint quarter of the alphabet.
+Project both ends of each desired edge to its color. The unwanted
+edges join disjoint alphabets and all desired wires survive at
+size $q/4$. Remove any nonzero scalar.
+
+It follows that $H(X)\ge(L-2)M$. For $L\ge3$ the connected union
+of the two extracted side matchings gives
+$D_{[2r]}(2)\le X^{\otimes2}$. One-site marginals are uniform
+by simultaneous signs and permutations as before. Hence
+Lemma~\ref{lem:cost} applies, including its catalytic and exponential
+conclusions.
+
+\paragraph{Preparation.}
+The number $g$ of components of $B\cup C$ is one for odd $r$ and
+$r/2$ for even $r$. In the odd case, traversing an antipode followed
+by a $B$ edge advances by $r+1$ or $r-1$ modulo $2r$ on a given
+parity. Either step visits that whole parity, since
+$\gcd(r,(r\pm1)/2)=1$. The antipodes join the two parities.
+In the even case the antipodal involution commutes with the
+$B$ involution and their orbits have size four.
+There is one free index per component in the common support, so
+$\ip BC=q^g$ while both squared norms are $q^r$. Put
+\[
+ \xi=q^{g-r}\le1/q,\qquad
+ N_r=1+t+2u\xi=1-\xi^2+|\lambda+\xi|^2,\qquad
+ p_r=(1-\xi^2)/N_r .
+\]
+Truncate the orthogonal expansion into $C-\xi B$ and
+$(\lambda+\xi)B$ at frequency $p_r+\epsilon$ for the first letter.
+After collecting terms as in Section~\ref{sec:trunc}, the at most
+$2^n$ words have price at most $nLM[1+(K-1)(p_r+\epsilon)]$ each.
+The sum costs at most one more bit per copy, bounded by $2M$.
+Apply \eqref{eq:cost} and let $\epsilon\downarrow0$. For the exact
+target keep all words. This gives
+\begin{equation}\label{eq:cyclelower}
+ R_{\ex}\ge\frac{L-2}{KL+2},\qquad
+ R_a\ge\frac{L-2}{L[1+(K-1)p_r]+2}.
+\end{equation}
+
+\paragraph{Converse.}
+Use the width-one extremizer. The source costs at most $L+1$,
+and the isolated antipodal matching costs $K(L-2)$, giving
+$R_{\ex}\le(L+1)/(K(L-2))$. For approximation use the $b$ bins of
+Section~\ref{sec:bins}. Keep bin tuples consistent with exactly one
+of $C,B$, refining all others to product basis vectors. There are
+$b^r$ tuples per matching, of which $b^g$ are common to both.
+Exclusive boxes carry squared norm $d_0^r$ or $t d_0^r$, so their
+total probabilities are
+\[
+ p'_C=(1-b^{g-r})/N_r,\qquad p'_B=t p'_C .
+\]
+The projectors remain orthogonal and local after grouping coincident
+sites. On $j,l$ successful antipodal and side boxes the price is
+$(Kj+l)\log d_0$. Coincident wire ends give local factors of price
+zero. They can also be contracted against their unit directions,
+preserving the numerator and decreasing the actual norm. Cancelling
+any catalyst before applying Theorem~\ref{thm:fidelity} gives the
+branch bound $2^{m(L+1)-(Kj+l)\log d_0}$. For
+\[
+ \rho>\frac{L+1}{(Kp'_C+p'_B)\log d_0}
+\]
+choose $\delta>0$ with
+$[Kp'_C+p'_B-(K+1)\delta]\log d_0>(L+1)/\rho$.
+The same two binomial tails and \eqref{eq:amplitude} give exponential
+decay at $n/m\ge\rho$. This bounds $R_a$ by the displayed threshold.
+Now $\xi,b^{g-r},h_0/L$ tend to zero, and \eqref{eq:cyclelower}
+gives the matching limits \eqref{eq:cyclic}.
+
+\paragraph{The contiguous-half obstruction.}
+Only two edges leave a contiguous half. For odd $r$ one belongs
+to each side matching, giving source rank at most $2q$ on this cut.
+For even $r$ both belong to the same matching, giving at most
+$1+q^2$. Each relevant bound is below $q^r$ for $r\ge3$, $q\ge2$.
+Moreover for even $r\ge4$, $B\cup C$ is disconnected whereas
+$B\cup A$ is connected. Thus a permutation fixing $B$ cannot exchange
+$A$ and $C$ in general. Theorem~\ref{thm:split} supplies the full-rank
+bidirectional examples for both parities of the number of parties.
+\end{proof}
+
+\section{Relation to earlier results}\label{sec:related}
+
+\paragraph{From exact code values to perturbations.}
+State spaces at a cut and duality for group codes are classical
+\cite{forney93,forney}. OpenAI's Euclidean theory
+\cite[Lemma~2.2 and Theorems~1.1, 4.3, 5.3]{euclid} provides strict
+comparison, Euclidean values, curvature and mean width.
+ATG \cite[Appendix~A]{atg} evaluates arbitrary abelian subgroup and
+coset tensors exactly. For products of shared labels, ATG already
+gives the two-error parameters, sharp correlation penalty and
+simultaneous averaging \cite[Theorems~8.1, 8.3 and Corollary~8.4]{atg}.
+Theorems~\ref{thm:stability} and \ref{thm:fidelity} extend these
+conclusions to arbitrary subgroup targets, with cosets following
+by translation. The new constraint on the network is that the
+same integer wiring must decode in all projection orders and control
+errors away from the support. Reversing the cyclic digits and using
+\eqref{eq:moment} meet both requirements. The character projection
+\eqref{eq:twirl} also has the usual coset-state stabilizer
+interpretation \cite{normalizer}.
+
+At two sites the fidelity bound reduces to Schmidt truncation
+$F\le r_X/r_C$. For tripartite stabilizer states of qubits, or of
+qudits of prime or squarefree dimension, the normal forms of
+\cite{bravyi,looi} reduce the complex norm and overlap problems to
+shared labels and product factors. Paper~02 in the collection
+\cite[\S\S2--3]{crossing} treats heterogeneous subgroup codes as
+approximating summands. Its Fourier argument also transfers complex
+norm and correlation estimates to products of repetition and
+single-parity-check targets. Such unitary changes of coordinates
+can destroy the entrywise grids in Theorem~\ref{thm:stability}.
+
+\paragraph{Rates and the observable in the converse.}
+Tensor restriction and asymptotic SLOCC conversion are studied in
+\cite{chitambar,vrana,cvz}. Even bipartite states exhibit a distinction
+between Schmidt support and typical Schmidt terms \cite{bennett}.
+Jensen and Vrana \cite{jensen} and Bug\'ar and Vrana \cite{bugar}
+study the success probability of LOCC transformations.
+Our exponent concerns the fidelity of one normalized nonzero branch,
+whose success probability can be arbitrarily small. The channel
+converses \cite{beigi,kondra} use polynomial approximation in a
+different operational setting. Here a diagonal pays for the product
+maps in the filter, allowing the regularized cost in \eqref{eq:cost}
+to characterize both approximate rates at fixed dimension.
+
+Paper~03 \cite[Theorem~2.1 and Example~2.3]{catalytic} already
+cancels exactly returned independent catalysts for products of
+shared labels and obtains the square exponent for a single crossing.
+That crossing has rank one on $13\mid24$. The MDS construction in
+Theorem~\ref{thm:square} belongs to the familiar correspondence
+between orthogonal arrays and absolutely maximally entangled states
+\cite{ame}. It has $r_{ij}=r_ir_j=q^2$ for every pair. A product
+of shared labels with these singleton ranks cannot do this, since
+a nontrivial label meeting two sites forces strict inequality for
+that pair. For the transposed pair \cite{xpair,xnote}, the target
+itself is a superposition. Theorems~\ref{thm:rates}--\ref{thm:cycle}
+use the distribution of its projected components to obtain matching
+approximate limits.
+
+\paragraph{Other tests of multipartite structure.}
+Walter et al.\ \cite{walter} introduced the entanglement polytopes
+used in Lemma~\ref{lem:poly} and classified the four-qubit cases.
+Reshetnikov \cite{proveit} realizes a Boolean lattice of exact
+rate-one relations even when all proper groupings are locally
+unitarily equivalent over $\C$. Zixuan He \cite{he} distinguishes a phased
+four-party $\F_4$ state from stabilizers by a four-copy local-unitary
+invariant despite agreement of regrouped spectra. These are stronger
+indistinguishability tests than equality of cut ranks. Xuyang Peng
+\cite[Theorem~1.1]{xpeng} uses planar correlation to bound projections
+of powers of a non-stabilizer state onto small stabilizer spans.
+In Theorem~\ref{thm:fidelity} the target is a code state and no
+stabilizer-rank bound is imposed on the approximant.
+
+\paragraph{Rank and two errors.}
+The minor argument for identity blocks and shared-index flattenings
+appears in \cite[Theorem~2.1]{atg}. Pullagurla
+\cite[Theorems~1--2, Corollary~3, Theorems~4--6 and \S3.2]{pull}
+gives an exact error window, a limiting law and simultaneous
+attainment results across cuts. His full-rank determinant estimate
+already has the factor $(1+\epsilon)^n$. Section~\ref{sec:walsh}
+accounts for the error spent on the kernel to keep the same loss per
+surviving dimension at deficient rank. The scale $\sqrt N$ of the
+Walsh matrix then gives the shift $(\log N)/2$. Its pure congruence
+endpoint follows from the classical Sylvester Smith factors
+\cite{wallis,seberry,hacioglu}. Rigidity under arbitrary sparse
+changes \cite{lokam,alman} imposes a different constraint.
+
+\section{The Walsh--Hadamard rank transition}\label{sec:walsh}
+
+This section is self-contained. Its proof uses no result from
+\emph{Arithmetic tensor geometry} and no spectral functional.
+Here $q$ denotes the exponent of the modulus. For $k\ge1$ set
+$N=2^k$ and let $H_N(x,y)=(-1)^{x\cdot y}$ for $x,y\in\F_2^k$.
+Ranks are in characteristic zero. Write $[t]_+=\max\{t,0\}$.
+
+\begin{theorem}[Sharp fixed-slack transition]\label{thm:walsh}
+Let $q\ge1$ and $b\ge0$ be integers. Suppose
+\[
+ H_N=Z+G+E,\qquad Z\in2^{-b}\Z^{N\times N},\qquad
+ G\in2^q\Z^{N\times N},\qquad \fnorm{E}\le\epsilon N,\quad
+ 0\le\epsilon<1.
+\]
+Then
+\begin{equation}\label{eq:walsh}
+ \boxed{\ \rank Z\ge(1-\epsilon^2)N\,
+          \frac{[q-k/2-\log(1+\epsilon)]_+}{q+b}.\ }
+\end{equation}
+When $E=0$, the minimum rank for every $b$ is exactly
+\begin{equation}\label{eq:smith}
+ \min\rank Z=\sum_{\substack{0\le j\le k\\ j<q}}\binom{k}{j}.
+\end{equation}
+For fixed $0<\eta<1/2$ the following hold.
+\begin{itemize}
+ \item If $q\le(1/2-\eta)k$, an integral solution with $E=0$ attains
+ $\rank Z\le 2^{k h_2(1/2-\eta)}$.
+ \item If $q\ge(1/2+\eta)k$, $b=o(k)$ and $\epsilon\le\epsilon_0<1$,
+ every solution satisfies
+ \[
+ \rank Z\ge(1-\epsilon_0^2)
+       \left(\frac{2\eta}{1+2\eta}-o(1)\right)N .
+ \]
+ In particular $\epsilon=o(1)$ gives $\rank Z=\Omega_\eta(N)$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+\textit{A scaled orthogonal target.}
+Let $T=\tau U$ have order $r$ with $U$ orthogonal and $\tau>0$.
+Use the same grids in $T=Z+G+E$ with
+$\fnorm{E}\le\epsilon\tau\sqrt r$. Put $B=T-E=Z+G$,
+$s=\rank B$ and $R=\rank Z$. On $\ker B$ the maps $E$ and $T$
+agree. Summing squared norms on an orthonormal basis of that kernel
+gives $\tau^2(r-s)\le\fnorm{E}^2$, hence $s\ge(1-\epsilon^2)r>0$.
+
+Choose a nonzero $s$-minor of $B$ with determinant $D_0$ and expand
+it by multilinearity in the rows. A term with $j>R$ rows of $Z$
+vanishes. Each remaining term belongs to $2^{q(s-j)-bj}\Z$. These
+lattices are nested even for negative exponents. Consequently
+\begin{equation}\label{eq:minor}
+ |D_0|\ge 2^{qs-(q+b)R}.
+\end{equation}
+For a first upper bound, the restricted $T$ has Frobenius norm at most
+$\tau\sqrt s$ by its row norms. Bounding the geometric mean of the
+singular values of the minor by their root mean square gives
+\[
+ |D_0|\le \big[\tau(1+\epsilon\sqrt{r/s})\big]^s .
+\]
+Combined with \eqref{eq:minor} and $s\ge(1-\epsilon^2)r$, this gives
+a subtraction of $\log(1+\epsilon/\sqrt{1-\epsilon^2})$ in addition
+to $\log\tau$.
+
+We can account for the error already spent on the kernel. Let $P$
+project orthogonally onto $(\ker B)^\perp$. Since $B=BP$ and
+$E(I-P)=T(I-P)$,
+\[
+ \fnorm{EP}^2=\fnorm{E}^2-\tau^2(r-s)
+ \le\tau^2(\epsilon^2 r-r+s)\le \tau^2\epsilon^2s .
+\]
+It follows that $\fnorm{B}\le\fnorm{TP}+\fnorm{EP}\le
+\tau\sqrt s(1+\epsilon)$. This also bounds the norm of the minor.
+Applying the same mean inequality and \eqref{eq:minor} gives
+\[
+ (q+b)R\ge s\big(q-\log\tau-\log(1+\epsilon)\big).
+\]
+Use the lower bound on $s$ when the bracket is positive and $R\ge0$
+otherwise. This improves the logarithmic loss strictly for
+$0<\epsilon<1$.
+
+\paragraph{Identity and Walsh normalizations.}
+Taking $T=I_r$ proves directly that
+\[
+ \rank Z\ge(1-\epsilon^2)r\,\frac{[q-\log(1+\epsilon)]_+}{q+b}
+ \qquad\big(\fnorm{E}\le\epsilon\sqrt r\big).
+\]
+The same estimate holds for a cut of rank $r$ of a product of shared
+labels under relative Frobenius error $\epsilon$. Delete inconsistent
+rows and columns, and fix all labels internal to either side of the
+cut. For each pair of internal assignments the crossing labels give
+an $I_r$ submatrix after permutations. These disjoint sets of entries
+contain the entire target norm, so one submatrix has error at most
+$\epsilon\sqrt r$. Restricting $Z$ cannot increase rank.
+
+For $H_N$ two distinct rows have inner product zero by toggling a
+coordinate in which their indices differ. Each row has squared norm
+$N$. Thus $\fnorm{H_N}=N$ and $\tau=\sqrt N$, giving the shift
+$\log\tau=k/2$ in \eqref{eq:walsh} without changing the grids.
+
+\paragraph{Pure congruence.}
+Identify binary vectors with their supports and let
+$x_I=\prod_{i\in I}x_i$, with $x_\varnothing=1$. Then
+\[
+ H_N(x,y)=\prod_{i=1}^k(1-2x_i y_i)
+         =\sum_{I\subseteq[k]}(-2)^{|I|}x_I y_I .
+\]
+Keep the terms with $|I|<q$ to form $Z_{k,q}$. The discarded part is
+divisible by $2^q$ entrywise. The incidence matrix
+$P_{x,I}=x_I=\one_{\{I\subseteq x\}}$ is unit lower triangular in a
+common order refining size. Its inverse is integral. Hence
+\[
+ \begin{aligned}
+ H_N&=P\diag\big((-2)^{|I|}\big)P^{\T},\\
+ Z_{k,q}&=P\diag\big((-2)^{|I|}\one_{\{|I|<q\}}\big)P^{\T}.
+ \end{aligned}
+\]
+This proves the classical Sylvester Smith form up to signs and the
+claimed rank of the truncation. For the multiplicities see Seberry and Mitrouli
+\cite[\S3.1, Lemma~5 and Remark~4]{seberry} and Hac{\i}o\u{g}lu
+\cite[\S2, Theorem~1]{hacioglu}, who credits Wallis \cite{wallis}.
+
+Conversely, at $E=0$ every feasible $Z=H_N-G$ is integral for every
+$b$. In $P^{-1}ZP^{-\T}$ the error from the signed diagonal is still
+divisible by $2^q$. Take the principal submatrix on $|I|<q$ and divide
+each row $I$ by $(-2)^{|I|}$. What remains is integral and congruent
+to the identity modulo two, so its determinant is odd. This proves
+the matching lower bound in \eqref{eq:smith}. We use this change of
+basis only when the norm error vanishes.
+
+\paragraph{Fixed linear slack.}
+Put $p=1/2-\eta$. For $j\le pk$ we have
+$p^j(1-p)^{k-j}\ge p^{pk}(1-p)^{(1-p)k}=2^{-kh_2(p)}$.
+If $q\le pk$, summing the binomial probabilities over $j<q$ gives
+$\rank Z_{k,q}\le2^{kh_2(p)}$ with $h_2(p)<1$.
+For $q\ge(1/2+\eta)k$, the fraction in \eqref{eq:walsh} is
+nondecreasing in $q$. At the lower endpoint it is at least
+\[
+ \frac{\eta k-\log(1+\epsilon_0)}{(1/2+\eta)k+b}
+ =\frac{2\eta}{1+2\eta}-o(1)
+\]
+when $b=o(k)$. This gives the supercritical bound.
+\end{proof}
+
+\paragraph{Limits of the conclusion.}
+Keeping just one row of $H_N$ and setting $G=0$ gives rank one and
+$\epsilon=\sqrt{1-1/N}$ for every modulus. A positive linear fraction
+cannot hold uniformly as $\epsilon$ tends to one. For even $k$,
+$q=k/2$ and $E=0$, the exact minimum is
+$(N-\binom{k}{k/2})/2$. The mixed-error critical window remains open
+in this argument.
+
+Valiant rigidity allows arbitrary changes on a sparse set of entries
+\cite{lokam,alman}.
+Such changes may violate the grid or the norm budget. Even for
+integral changes on $s_0$ entries,
+rounding to the nearest multiples of $2^q$ only guarantees a residual
+norm of at most $2^{q-1}\sqrt{s_0}$. To make that worst-case bound
+$o(N)$ requires $s_0=o(N^2/2^{2q})$, hence $s_0=o(N^{1-2\eta})$
+when $q\ge(1/2+\eta)k$. This gives no control of arbitrary sparse
+changes at superlinear support.
+
+\section{Scope of the finite checks}\label{sec:checks}
+
+The first program checks digits, dual projections and character averages
+on finite groups including all binary subgroups through length five,
+signed contractions and their second moments, the seven MDS cuts for
+$q=3,5,7,9$, matching sums, projections, Euclidean quadrilaterals,
+the $L=18$ comparison and Walsh examples for $k=2,4,6$.
+
+The second checks 840 real four-party cuts, Gaussian-integer Grams,
+972 split cuts with one-bit pieces at orders four through eight,
+60 word-pair examples, two-copy truncations, 97,408 projection
+cells, three filters, 8,962 Euclidean and tree quadruples and extremal
+polygons for $2\le r\le24$. It certifies Tables~\ref{tab:four}
+and \ref{tab:split}, including failure of each test at earlier
+admissible $L$. The general decoding, polytope, filter cost, geometry
+and rate arguments are analytic or use cited theorems.
+
+\paragraph{Interval certification.}
+With $S=2^{104}$ bracket $\sqrt2$ using $\lfloor S\sqrt2\rfloor$
+and round mantissas in $[1,2]$ outwards on the same $1/S$ grid.
+At an endpoint $x$, put $w=(x-1)/(x+1)$. Integrating the geometric
+series gives
+\[
+ \ln x=2\sum_{j=1,3,\ldots,81}\frac{w^j}{j}+R,\qquad
+ 0\le R\le\frac{2(1/3)^{83}}{83(1-1/9)}<1/S.
+\]
+Flooring loses less than $41/S$. Divide by the enclosure of $\ln2$
+to obtain binary logarithms. For $2^x$ remove the integer power of
+two, multiply the fractional part by the bounds on $\ln2$ and use
+the exponential series on $[0,1]$ through degree 33. Flooring loses
+less than $34/S$ and successive ratios bound the tail by $2/34!<1/S$.
+Use $sL+\log(1-2^{(1-s)L})$ for the denominator of $V_L$.
+All endpoint arithmetic is rational.
+
+\section*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{akp}
+S.~Alexander, V.~Kapovitch and A.~Petrunin,
+\href{https://arxiv.org/abs/1903.08539}{\emph{Alexandrov geometry:
+foundations}}, arXiv:1903.08539, revised June 2023.
+
+\bibitem{alman}
+J.~Alman and R.~Williams,
+\href{https://doi.org/10.1145/3055399.3055484}{Probabilistic rank and matrix rigidity},
+in \emph{Proc. 49th ACM Symposium on Theory of Computing} (2017),
+641--652. \href{https://arxiv.org/abs/1611.05558}{arXiv:1611.05558}.
+
+\bibitem{beigi}
+S.~Beigi and M.~Tomamichel,
+\href{https://arxiv.org/abs/2609.11771}{\emph{Strong converses for quantum
+channel capacities from blowing-up lemmata}}, arXiv:2609.11771 (2026).
+
+\bibitem{bennett}
+C.~H. Bennett, H.~J. Bernstein, S.~Popescu and B.~Schumacher,
+\href{https://doi.org/10.1103/PhysRevA.53.2046}{Concentrating partial entanglement by local operations},
+\emph{Phys. Rev. A} \textbf{53} (1996), no.~4, 2046--2052.
+
+\bibitem{normalizer}
+J.~Bermejo-Vega and M.~Van den Nest,
+\href{https://arxiv.org/abs/1210.3637}{Classical simulations of abelian-group
+normalizer circuits with intermediate measurements},
+\emph{Quantum Inf. Comput.} \textbf{14} (2014), nos.~3--4, 181--216.
+
+\bibitem{bravyi}
+S.~Bravyi, D.~Fattal and D.~Gottesman,
+\href{https://doi.org/10.1063/1.2203431}{GHZ extraction yield for multipartite stabilizer states},
+\emph{J. Math. Phys.} \textbf{47} (2006), no.~6, 062106.
+
+\bibitem{bugar}
+D.~Bug\'ar and P.~Vrana,
+\href{https://doi.org/10.1109/TIT.2025.3534327}{Error exponents for
+entanglement transformations from degenerations},
+\emph{IEEE Trans. Inform. Theory} \textbf{71} (2025), no.~3, 1874--1895.
+\href{https://arxiv.org/abs/2409.01130}{arXiv:2409.01130} (2024).
+
+\bibitem{chitambar}
+E.~Chitambar, R.~Duan and Y.~Shi,
+\href{https://doi.org/10.1103/PhysRevLett.101.140502}{Tripartite entanglement transformations and tensor rank},
+\emph{Phys. Rev. Lett.} \textbf{101} (2008), no.~14, 140502.
+
+\bibitem{cvz}
+M.~Christandl, P.~Vrana and J.~Zuiddam,
+\href{https://doi.org/10.1090/jams/996}{Universal points in the asymptotic spectrum of tensors},
+\emph{J. Amer. Math. Soc.} \textbf{36} (2023), no.~1, 31--79.
+\href{https://arxiv.org/abs/1709.07851}{arXiv:1709.07851} (revised 2018).
+
+\bibitem{forney93}
+G.~D. Forney, Jr., and M.~D. Trott,
+\href{https://doi.org/10.1109/18.259635}{The dynamics of group codes:
+state spaces, trellis diagrams, and canonical encoders},
+\emph{IEEE Trans. Inform. Theory} \textbf{39} (1993), no.~5, 1491--1513.
+
+\bibitem{forney}
+G.~D. Forney, Jr., and M.~D. Trott,
+\href{https://doi.org/10.1109/TIT.2004.838340}{The dynamics of group
+codes: dual abelian group codes and systems},
+\emph{IEEE Trans. Inform. Theory} \textbf{50} (2004), no.~12,
+2935--2965. \href{https://arxiv.org/abs/cs/0408038}{arXiv:cs/0408038}.
+
+\bibitem{ame}
+D.~Goyeneche, D.~Alsina, J.~I. Latorre, A.~Riera and K.~\.Zyczkowski,
+\href{https://doi.org/10.1103/PhysRevA.92.032316}{Absolutely maximally entangled
+states, combinatorial designs, and multiunitary matrices},
+\emph{Phys. Rev. A} \textbf{92} (2015), no.~3, 032316.
+
+\bibitem{hacioglu}
+\.I.~Hac{\i}o\u{g}lu,
+\href{https://doi.org/10.3906/mat-1112-18}{Derived and residual
+Sylvester--Hadamard designs and the Smith normal form},
+\emph{Turkish J. Math.} \textbf{37} (2013), no.~3, 398--403.
+
+\bibitem{he}
+Zixuan He,
+\href{https://doi.org/10.5281/zenodo.24914838}{\emph{All regrouped spectra
+can miss four-party stabilizer inequivalence}},
+Zenodo, December 7, 2026, doi:10.5281/zenodo.24914838.
+
+\bibitem{jensen}
+A.~K. Jensen and P.~Vrana,
+\href{https://doi.org/10.1109/TIT.2019.2927555}{The asymptotic
+spectrum of LOCC transformations},
+\emph{IEEE Trans. Inform. Theory} \textbf{66} (2020), no.~1, 155--166.
+\href{https://arxiv.org/abs/1807.05130}{arXiv:1807.05130} (2018).
+
+\bibitem{kondra}
+T.~V. Kondra, R.~Brinster, H.~Kampermann, D.~Bru{\ss} and N.~Wyderka,
+\href{https://arxiv.org/abs/2608.01308}{\emph{Sharp quantum capacity thresholds:
+exponential strong converses for degradable and antidegradable channels}},
+arXiv:2608.01308 (2026).
+
+\bibitem{lokam}
+S.~V. Lokam,
+\href{https://doi.org/10.1561/0400000011}{Complexity lower bounds using linear algebra},
+\emph{Found. Trends Theor. Comput. Sci.} \textbf{4} (2009), nos.~1--2, 1--155.
+
+\bibitem{looi}
+S.~Y. Looi and R.~B. Griffiths,
+\href{https://doi.org/10.1103/PhysRevA.84.052306}{Tripartite entanglement
+in qudit stabilizer states and application in quantum error correction},
+\emph{Phys. Rev. A} \textbf{84} (2011), no.~5, 052306.
+
+\bibitem{euclid}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+November 24, 2026, \texttt{openai/math}.
+
+\bibitem{atg}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}},
+dated December 9, 2026, released December 11, 2026, \texttt{openai/math}.
+
+\bibitem{xpeng}
+Xuyang Peng,
+\href{https://github.com/Galuisss/papers/blob/main/exponential-lower-bounds-on-approximate-stabilizer-rank.pdf}{\emph{Exponential lower bounds on approximate stabilizer rank}},
+December 13, 2026, \texttt{Galuisss/papers}.
+
+\bibitem{pull}
+Aditya Reddy Pullagurla,
+\href{https://doi.org/10.5281/zenodo.25135691}{\emph{The minimum
+flattening rank under a small error and a 2-adically divisible error:
+exact values in an error window, the limiting law, and simultaneous
+attainment across cuts}}, Zenodo, deposited December 12, 2026 (UTC),
+manuscript dated December 13, 2026,
+\href{https://doi.org/10.5281/zenodo.25135691}{doi:10.5281/zenodo.25135691}.
+
+\bibitem{proveit}
+Vladimir Reshetnikov, \texttt{ProveIt},
+\href{https://github.com/VladimirReshetnikov/ProveIt/blob/main/docs/theorems/packages/theoretical-computer-science/tensor-rank-and-tensor-conversion/tensor_order_universality/tensor_order_universality.tex}{\emph{Universal asymptotic tensor orders invisible under every proper
+grouping}}, research note, December 1, 2026.
+
+\bibitem{seberry}
+J.~Seberry and M.~Mitrouli,
+\href{https://doi.org/10.1007/s12095-010-0036-9}{Some remarks on Hadamard matrices},
+\emph{Cryptogr. Commun.} \textbf{2} (2010), no.~2, 293--306.
+\href{https://documents.uow.edu.au/~jennie/WEBPDF/2010_06.pdf}{Author manuscript}.
+
+\bibitem{crossing}
+\href{https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/blob/main/papers/02-crossing-network-rigidity/crossing_network_and_code_rigidity.tex}{\emph{Two-error and $\ell_2$-correlation rigidity for crossing tensor
+networks, abelian group codes, and perturbed slice rank}},
+\emph{Studies in Arithmetic Tensor Geometry}, paper~02, posted December 12, 2026 (UTC),
+dated December 13, 2026, \texttt{shuiyue-cmyk/arithmetic-tensor-geometry}.
+
+\bibitem{catalytic}
+\href{https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/blob/main/papers/03-catalytic-approximate-slocc/catalytic_approximate_slocc.pdf}{\emph{An exponential strong converse and multi-target monogamy for
+catalytic approximate SLOCC conversions}},
+\emph{Studies in Arithmetic Tensor Geometry}, paper~03, posted December 12, 2026 (UTC),
+dated December 13, 2026, \texttt{shuiyue-cmyk/arithmetic-tensor-geometry}.
+
+\bibitem{vrana}
+P.~Vrana and M.~Christandl,
+\href{https://doi.org/10.1063/1.4908106}{Asymptotic entanglement transformation
+between W and GHZ states}, \emph{J. Math. Phys.} \textbf{56} (2015),
+no.~2, 022204. \href{https://arxiv.org/abs/1310.3244}{arXiv:1310.3244}.
+
+\bibitem{wallis}
+W.~D. Wallis,
+\href{https://books.google.com/books?id=E_6dZBGF1vAC}{\emph{Combinatorial Designs}},
+Marcel Dekker, New York, 1988.
+
+\bibitem{walter}
+M.~Walter, B.~Doran, D.~Gross and M.~Christandl,
+\href{https://doi.org/10.1126/science.1232957}{Entanglement polytopes:
+multiparticle entanglement from single-particle information},
+\emph{Science} \textbf{340} (2013), no.~6137, 1205--1208.
+\href{https://arxiv.org/abs/1208.0365}{arXiv:1208.0365}.
+
+\bibitem{xpair}
+\texttt{xingzhicn},
+\href{https://github.com/xingzhicn/four-party-tensor-conversion}{\emph{A four-party conversion gap beyond bipartition ranks}},
+\texttt{four-party-tensor-conversion}, November 25, 2026.
+
+\bibitem{xnote}
+\texttt{xingzhicn},
+\href{https://github.com/xingzhicn/mathematical-conjectures/blob/main/problems/02-multipartite-entanglement.md}{\emph{Multipartite entanglement conversion}},
+problem~02 in \texttt{mathematical-conjectures}, November 25, 2026.
+
+\end{thebibliography}
+\end{document}
